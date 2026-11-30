@@ -1,0 +1,62 @@
+{
+  "snapshots": [
+    {
+      "archivo": "2026-10-09_urth.csv",
+      "fondo": "urth",
+      "as_of": "2026-10-09",
+      "capturado": "2026-10-13T01:00:19Z",
+      "fuente_url": "https://web.archive.org/web/20261013010019id_/https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv",
+      "sha256": "ac3c47626503d00dc5888492c4bbede6605b178864f32694da4d7588aa933e39",
+      "bytes": 204334,
+      "n_valores": 1221,
+      "suma_pesos": 100.14,
+      "nota": "captura Wayback de 2026-10-13; el CSV declara as of 2026-10-09"
+    },
+    {
+      "archivo": "2026-10-15_swda.csv",
+      "fondo": "swda",
+      "as_of": "2026-10-15",
+      "capturado": "2026-10-17T04:33:01Z",
+      "fuente_url": "datos\\snapshots\\2026-10-15_swda.csv",
+      "sha256": "3f67b3ab478da75d09db1c192b583cb0b9db5c3ede6eea1af3cd9ef1384ed090",
+      "bytes": 198353,
+      "n_valores": 1211,
+      "suma_pesos": 100.19
+    },
+    {
+      "archivo": "2026-11-16_urth.csv",
+      "fondo": "urth",
+      "as_of": "2026-11-16",
+      "capturado": "2026-11-18T09:04:56Z",
+      "fuente_url": "https://web.archive.org/web/20261118090456id_/https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv",
+      "sha256": "a321bb05d7a575bab30d7e560db9599cce631d5f24f78b35cecc9dee86fc340f",
+      "bytes": 208739,
+      "n_valores": 1222,
+      "suma_pesos": 100.08,
+      "nota": "captura Wayback de 2026-11-18; el CSV declara as of 2026-11-16"
+    },
+    {
+      "archivo": "2026-11-19_urth.csv",
+      "fondo": "urth",
+      "as_of": "2026-11-19",
+      "capturado": "2026-11-22T02:23:17Z",
+      "fuente_url": "https://web.archive.org/web/20261122022317id_/https://www.ishares.com/us/products/239696/ishares-msci-world-etf/latest-holdings.csv",
+      "sha256": "ba984c9980304b011a6dcc559950e1ed430f26b5e013b090ae17205e6aae0824",
+      "bytes": 209033,
+      "n_valores": 1221,
+      "suma_pesos": 100.02,
+      "nota": "captura Wayback de 2026-11-22; el CSV declara as of 2026-11-19"
+    },
+    {
+      "archivo": "2026-11-27_urth.csv",
+      "fondo": "urth",
+      "as_of": "2026-11-27",
+      "capturado": "2026-11-30T09:00:00Z",
+      "fuente_url": "datos\\snapshots\\2026-11-27_urth.csv",
+      "sha256": "af240ab578b8274b9f0c1bb6a929dee187b08e0445e0874ef8ecf09724821c3e",
+      "bytes": 209108,
+      "n_valores": 1220,
+      "suma_pesos": 100.27
+    }
+  ]
+}

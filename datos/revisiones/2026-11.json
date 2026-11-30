@@ -1,0 +1,459 @@
+{
+  "periodo": "2026-11",
+  "pdf": "C:\\Users\\aleja\\AppData\\Local\\Temp\\opencode\\msci_nov26_list.pdf",
+  "fechas": {
+    "anuncio": "2026-11-11",
+    "efectivo": "2026-11-30",
+    "recorte_precios": "2026-10-20",
+    "primera_fecha": "2026-11-11"
+  },
+  "msci_world": {
+    "altas": [
+      "MODERNA",
+      "ARITZIA SV"
+    ],
+    "bajas": [
+      "PLS GROUP",
+      "VICINITY CENTRES",
+      "XERO (AU)",
+      "ANA HOLDINGS",
+      "DAITO TRUST CONSTRUCTION",
+      "HANKYU HANSHIN HOLDINGS",
+      "NIPPON BUILDING FUND",
+      "NISSAN MOTOR CO",
+      "SANDS CHINA",
+      "CAPITALAND ASCENDAS REIT",
+      "BKW",
+      "COVIVIO",
+      "GECINA",
+      "AIRTEL AFRICA",
+      "ELISA A",
+      "MILLICOM INTL CELLULAR",
+      "VERISURE",
+      "ANNALY CAPITAL MGMT",
+      "AST SPACEMOBILE A",
+      "CARLYLE GROUP",
+      "CHARTER COMM A (NEW)",
+      "COOPER COMPANIES (THE)",
+      "CORTEVA",
+      "DECKERS OUTDOOR CORP",
+      "DICKS SPORTING GOODS",
+      "FABRINET",
+      "FLUTTER ENTMT(US)",
+      "FNF GROUP",
+      "GEN DIGITAL",
+      "IREN",
+      "LENNOX INTERNATIONAL",
+      "MCCORMICK & CO NV",
+      "MID-AMERICA APARTMENT",
+      "NEUROCRINE BIOSCIENCES",
+      "PINNACLE FINL PARTNERS",
+      "REGENCY CENTERS CORP",
+      "STRATEGY A",
+      "SUN COMMUNITIES",
+      "TEXTRON",
+      "WATSCO",
+      "WEYERHAEUSER CO",
+      "ELEMENT FLEET MANAGEMENT"
+    ],
+    "n_altas": 2,
+    "n_bajas": 42
+  },
+  "por_pais_desarrollado": {
+    "AUSTRALIA": {
+      "altas": 0,
+      "bajas": 3
+    },
+    "CANADA": {
+      "altas": 1,
+      "bajas": 1
+    },
+    "FINLAND": {
+      "altas": 0,
+      "bajas": 1
+    },
+    "FRANCE": {
+      "altas": 0,
+      "bajas": 2
+    },
+    "HONG KONG": {
+      "altas": 0,
+      "bajas": 1
+    },
+    "JAPAN": {
+      "altas": 0,
+      "bajas": 5
+    },
+    "SINGAPORE": {
+      "altas": 0,
+      "bajas": 1
+    },
+    "SWEDEN": {
+      "altas": 0,
+      "bajas": 2
+    },
+    "SWITZERLAND": {
+      "altas": 0,
+      "bajas": 1
+    },
+    "UNITED KINGDOM": {
+      "altas": 0,
+      "bajas": 1
+    },
+    "USA": {
+      "altas": 1,
+      "bajas": 24
+    }
+  },
+  "por_indice": {
+    "AUSTRALIA": {
+      "altas": [],
+      "bajas": [
+        "PLS GROUP",
+        "VICINITY CENTRES",
+        "XERO (AU)"
+      ]
+    },
+    "BRAZIL": {
+      "altas": [
+        "Notice and Disclaimer",
+        "• This document and all of the",
+        "MSCI Inc. or its subsidiaries (",
+        "(collectively, with MSCI, the “",
+        "reproduced or redisseminated in",
+        "• The Information may not be u",
+        "not be used to create indexes,",
+        "securities, portfolios, financi",
+        "MSCI data, information, product",
+        "• The user of the Information",
+        "MAKES ANY EXPRESS OR IMPLIED WA",
+        "BY THE USE THEREOF), AND TO THE",
+        "ALL IMPLIED WARRANTIES (INCLUDI",
+        "INFRINGEMENT, COMPLETENESS, MER",
+        "• Without limiting any of the",
+        "any of the Information for any",
+        "damages. The foregoing shall no",
+        "liability for death or personal",
+        "• Information containing any h",
+        "prediction. Past performance do",
+        "• The Information should not b",
+        "when making investment and othe",
+        "• None of the Information cons",
+        "strategy.",
+        "• It is not possible to invest",
+        "party investable instruments (i",
+        "any fund, ETF, derivative or ot",
+        "to the performance of any MSCI",
+        "index performance or provide po",
+        "advisability of investing in an",
+        "• Index returns do not represe",
+        "Index returns do not reflect pa",
+        "The imposition of these fees an",
+        "• The Information may contain",
+        "between back tested performance",
+        "• Constituents of MSCI equity",
+        "methodologies. Accordingly, con",
+        "index is not a recommendation b",
+        "• Data and information produce",
+        "indexes. More information can b",
+        "• MSCI receives compensation i",
+        "Information can be found in MSC",
+        "• MSCI ESG Research Inc. is a",
+        "applicable products or services",
+        "any opinion regarding any issue",
+        "investment advice or a recommen",
+        "included in any MSCI ESG Resear",
+        "services from MSCI ESG Research",
+        "to, nor received approval from,",
+        "• Any use of or access to prod",
+        "MSCI brands and product names a",
+        "The Global Industry Classificat",
+        "Standard (GICS)” is a service m",
+        "© 2026 MSCI. All rights reserved.",
+        "About MSCI",
+        "For more than four decades, MSCI (NYSE:",
+        "services provide our clients with deeper",
+        "investment strategies to market. Our off",
+        "95 of the world’s 100 largest money mana"
+      ],
+      "bajas": [
+        "JBS A",
+        "information contained in it, including without limitation all text, data, graphs, charts (collectively, the “Information”) is the property of",
+        "collectively, “MSCI”), or MSCI’s licensors, direct or indirect suppliers or any third party involved in making or compiling any Information",
+        "Information Providers”) and is provided for informational purposes only. The Information may not be modified, reverse-engineered,",
+        "whole or in part without prior written permission from MSCI.",
+        "sed to create derivative works or to verify or correct other data or information. For example (but without limitation), the Information may",
+        "databases, risk models, analytics, software, or in connection with the issuing, offering, sponsoring, managing or marketing of any",
+        "al products or other investment vehicles utilizing or based on, linked to, tracking or otherwise derived from the Information or any other",
+        "s or services.",
+        "assumes the entire risk of any use it may make or permit to be made of the Information. NONE OF THE INFORMATION PROVIDERS",
+        "RRANTIES OR REPRESENTATIONS WITH RESPECT TO THE INFORMATION (OR THE RESULTS TO BE OBTAINED",
+        "MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, EACH INFORMATION PROVIDER EXPRESSLY DISCLAIMS",
+        "NG, WITHOUT LIMITATION, ANY IMPLIED WARRANTIES OF ORIGINALITY, ACCURACY, TIMELINESS, NON-",
+        "CHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE) WITH RESPECT TO ANY OF THE INFORMATION.",
+        "foregoing and to the maximum extent permitted by applicable law, in no event shall any Information Provider have any liability regarding",
+        "direct, indirect, special, punitive, consequential (including lost profits) or any other damages even if notified of the possibility of such",
+        "t exclude or limit any liability that may not by applicable law be excluded or limited, including without limitation (as applicable), any",
+        "injury to the extent that such injury results from the negligence or willful default of itself, its servants, agents or sub-contractors.",
+        "istorical information, data or analysis should not be taken as an indication or guarantee of any future performance, analysis, forecast or",
+        "es not guarantee future results.",
+        "e relied on and is not a substitute for the skill, judgment and experience of the user, its management, employees, advisors and/or clients",
+        "r business decisions. All Information is impersonal and not tailored to the needs of any person, entity or group of persons.",
+        "titutes an offer to sell (or a solicitation of an offer to buy), any security, financial product or other investment vehicle or any trading",
+        "directly in an index. Exposure to an asset class or trading strategy or other category represented by an index is only available through third",
+        "f any) based on that index. MSCI does not issue, sponsor, endorse, market, offer, review or otherwise express any opinion regarding",
+        "her security, investment, financial product or trading strategy that is based on, linked to or seeks to provide an investment return related",
+        "index (collectively, “Index Linked Investments”). MSCI makes no assurance that any Index Linked Investments will accurately track",
+        "sitive investment returns. MSCI Inc. is not an investment adviser or fiduciary and MSCI makes no representation regarding the",
+        "y Index Linked Investments.",
+        "nt the results of actual trading of investible assets/securities. MSCI maintains and calculates indexes, but does not manage actual assets.",
+        "yment of any sales charges or fees an investor may pay to purchase the securities underlying the index or Index Linked Investments.",
+        "d charges would cause the performance of an Index Linked Investment to be different than the MSCI index performance.",
+        "back tested data. Back-tested performance is not actual performance, but is hypothetical. There are frequently material differences",
+        "results and actual results subsequently achieved by any investment strategy.",
+        "indexes are listed companies, which are included in or excluded from the indexes according to the application of the relevant index",
+        "stituents in MSCI equity indexes may include MSCI Inc., clients of MSCI or suppliers to MSCI. Inclusion of a security within an MSCI",
+        "y MSCI to buy, sell, or hold such security, nor is it considered to be investment advice.",
+        "d by various affiliates of MSCI Inc., including MSCI ESG Research Inc. and Barra LLC, may be used in calculating certain MSCI",
+        "e found in the relevant index methodologies on www.msci.com.",
+        "n connection with licensing its indexes to third parties. MSCI Inc.’s revenue includes fees based on assets in Index Linked Investments.",
+        "I Inc.’s company filings on the Investor Relations section of www.msci.com.",
+        "Registered Investment Adviser under the Investment Advisers Act of 1940 and a subsidiary of MSCI Inc. Except with respect to any",
+        "from MSCI ESG Research, neither MSCI nor any of its products or services recommends, endorses, approves or otherwise expresses",
+        "r, securities, financial products or instruments or trading strategies and MSCI’s products or services are not intended to constitute",
+        "dation to make (or refrain from making) any kind of investment decision and may not be relied on as such. Issuers mentioned or",
+        "ch materials may include MSCI Inc., clients of MSCI or suppliers to MSCI, and may also purchase research or other products or",
+        ". MSCI ESG Research materials, including materials utilized in any MSCI ESG Indexes or other products, have not been submitted",
+        "the United States Securities and Exchange Commission or any other regulatory body.",
+        "ucts, services or information of MSCI requires a license from MSCI. MSCI, Barra, RiskMetrics, IPD, FEA, InvestorForce, and other",
+        "re the trademarks, service marks, or registered trademarks of MSCI or its subsidiaries in the United States and other jurisdictions.",
+        "ion Standard (GICS) was developed by and is the exclusive property of MSCI and Standard & Poor’s. “Global Industry Classification",
+        "ark of MSCI and Standard & Poor’s.",
+        "MSCI) has helped global investors build and manage better portfolios. Our research-based tools and",
+        "insights into drivers of risk and performance, broad asset class coverage and innovative ways to bring",
+        "erings include indexes, data, analytical models, regulatory reporting and ESG research. MSCI’s clients include",
+        "gers, as ranked by P&I. For more information, visit us at www.msci.com."
+      ]
+    },
+    "CANADA": {
+      "altas": [
+        "ARITZIA SV"
+      ],
+      "bajas": [
+        "ELEMENT FLEET MANAGEMENT"
+      ]
+    },
+    "CHINA": {
+      "altas": [
+        "HUADIAN NEW EN A (HK-C)",
+        "YUNNAN LINCANG A (HK-C)",
+        "ZHONGJI INNOLIGHT H"
+      ],
+      "bajas": [
+        "ANGEL YEAST CO A (HK-C)",
+        "BEIJING NEW BLDG A(HK-C)",
+        "BOC INTL A (HK-C)",
+        "C&D INTERNATIONAL INV",
+        "CHINA FEIHE",
+        "CHINA GAS HOLDINGS",
+        "CHINA GREAT SEC A (HK-C)",
+        "CHINA NAT'L A (HK-C)",
+        "CHINA NATL BUILDING H",
+        "CNGR ADVANCED A (HK-C)",
+        "CSI SOLAR A (HK-C)",
+        "DAZHONG MINING A (HK-C)",
+        "ECOVACS ROBOTIC A (HK-C)",
+        "FAR EAST HORIZON",
+        "GANFENG LITHIUM GROUP H",
+        "GIANT BIOGENE HOLDING",
+        "GUOBO ELEC A (HK-C)",
+        "GUOYUAN SEC CO A (HK-C)",
+        "HAINAN AIRPORT A (HK-C)",
+        "HAITIAN INTL HLDGS",
+        "HENGAN INTL GROUP CO",
+        "HOSHINE SILICON A (HK-C)",
+        "IMEIK TECHNOLOGY A(HK-C)",
+        "LEGEND BIOTECH CORP ADR",
+        "LONGFOR GROUP HOLDINGS",
+        "MINISO GROUP (HK)",
+        "NINGBO ORIENT A (HK-C)",
+        "QUANTUMCTEK A (HK-C)",
+        "SHANGHAI RAAS A (HK-C)",
+        "SHENZHEN GREEN A (HK-C)",
+        "SICHUAN CHANGHON A(HK-C)",
+        "SINOMINE RESOURCE A HK-C",
+        "SUZHOU A (HK-C)",
+        "TONGCHENG TRAVEL HLDGS",
+        "WINTIME ENERGY A (HK-C)",
+        "XTALPI HOLDINGS",
+        "YADEA GROUP HOLDINGS",
+        "ZHUZHOU CRRC TIMES H"
+      ]
+    },
+    "EGYPT": {
+      "altas": [
+        "TELECOM EGYPT"
+      ],
+      "bajas": [
+        "EASTERN COMPANY"
+      ]
+    },
+    "FINLAND": {
+      "altas": [],
+      "bajas": [
+        "ELISA A"
+      ]
+    },
+    "FRANCE": {
+      "altas": [],
+      "bajas": [
+        "COVIVIO",
+        "GECINA"
+      ]
+    },
+    "HONG KONG": {
+      "altas": [],
+      "bajas": [
+        "SANDS CHINA"
+      ]
+    },
+    "INDIA": {
+      "altas": [
+        "ADANI GREEN ENERGY",
+        "COFORGE",
+        "LIFE INS CORP OF INDIA",
+        "MEESHO"
+      ],
+      "bajas": [
+        "PI INDUSTRIES"
+      ]
+    },
+    "INDONESIA": {
+      "altas": [],
+      "bajas": [
+        "BARITO PACIFIC",
+        "BUMI RESOURCES MINERALS"
+      ]
+    },
+    "JAPAN": {
+      "altas": [],
+      "bajas": [
+        "ANA HOLDINGS",
+        "DAITO TRUST CONSTRUCTION",
+        "HANKYU HANSHIN HOLDINGS",
+        "NIPPON BUILDING FUND",
+        "NISSAN MOTOR CO"
+      ]
+    },
+    "KUWAIT": {
+      "altas": [],
+      "bajas": [
+        "WARBA BANK"
+      ]
+    },
+    "PHILIPPINES": {
+      "altas": [],
+      "bajas": [
+        "MANILA ELECTRIC CO B",
+        "PLDT"
+      ]
+    },
+    "QATAR": {
+      "altas": [],
+      "bajas": [
+        "MESAIEED PETROCHEMICAL",
+        "NEBRAS ENERGY"
+      ]
+    },
+    "SAUDI ARABIA": {
+      "altas": [],
+      "bajas": [
+        "ADES HOLDING",
+        "MAKKAH CONS"
+      ]
+    },
+    "SINGAPORE": {
+      "altas": [],
+      "bajas": [
+        "CAPITALAND ASCENDAS REIT"
+      ]
+    },
+    "SOUTH AFRICA": {
+      "altas": [],
+      "bajas": [
+        "CLICKS GROUP",
+        "PEPKOR HOLDINGS"
+      ]
+    },
+    "SWEDEN": {
+      "altas": [],
+      "bajas": [
+        "MILLICOM INTL CELLULAR",
+        "VERISURE"
+      ]
+    },
+    "SWITZERLAND": {
+      "altas": [],
+      "bajas": [
+        "BKW"
+      ]
+    },
+    "TAIWAN": {
+      "altas": [
+        "KINSUS INTERCONNECT TECH",
+        "NAN YA PRINTED CIRCUIT",
+        "TAIWAN UNION TECHNOLOGY"
+      ],
+      "bajas": [
+        "CHAILEASE HOLDING",
+        "E INK HOLDINGS",
+        "LOTES CO",
+        "WAN HAI LINES"
+      ]
+    },
+    "TURKEY": {
+      "altas": [],
+      "bajas": [
+        "ASTOR ENERJI",
+        "SABANCI HLDG (HACI OMER)"
+      ]
+    },
+    "UNITED KINGDOM": {
+      "altas": [],
+      "bajas": [
+        "AIRTEL AFRICA"
+      ]
+    },
+    "USA": {
+      "altas": [
+        "MODERNA"
+      ],
+      "bajas": [
+        "ANNALY CAPITAL MGMT",
+        "AST SPACEMOBILE A",
+        "CARLYLE GROUP",
+        "CHARTER COMM A (NEW)",
+        "COOPER COMPANIES (THE)",
+        "CORTEVA",
+        "DECKERS OUTDOOR CORP",
+        "DICKS SPORTING GOODS",
+        "FABRINET",
+        "FLUTTER ENTMT(US)",
+        "FNF GROUP",
+        "GEN DIGITAL",
+        "IREN",
+        "LENNOX INTERNATIONAL",
+        "MCCORMICK & CO NV",
+        "MID-AMERICA APARTMENT",
+        "NEUROCRINE BIOSCIENCES",
+        "PINNACLE FINL PARTNERS",
+        "REGENCY CENTERS CORP",
+        "STRATEGY A",
+        "SUN COMMUNITIES",
+        "TEXTRON",
+        "WATSCO",
+        "WEYERHAEUSER CO"
+      ]
+    }
+  }
+}

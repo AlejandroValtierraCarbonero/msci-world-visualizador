@@ -30,7 +30,7 @@
   .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
   .kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
   .kpi .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
   .card h2 { margin: 0 0 4px; font-size: 16px; }
   .card .desc { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
@@ -50,6 +50,87 @@
   .pager button:disabled { opacity: .45; cursor: default; }
   .error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
   [hidden] { display: none !important; }
+
+  /* --- pestanas y vista de cadena --- */
+  .tabs { display: flex; gap: 6px; margin-top: 18px; }
+  .tabs button { font: inherit; font-weight: 600; color: #b9c9de; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); padding: 8px 14px; border-radius: 8px 8px 0 0; cursor: pointer; }
+  .tabs button:hover { color: #fff; }
+  .tabs button.active { color: #10243e; background: var(--bg); border-color: var(--bg); }
+  .loaders { display: flex; gap: 10px; flex-wrap: wrap; }
+  .file-btn.alt { background: #2b8a6e; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; border: 1px solid transparent; }
+  .chip.obs { background: #eef2f7; color: #344054; border-color: #d0d5dd; }
+  .chip.mec { background: #e8f1ff; color: #1d4ed8; border-color: #bfd3fb; }
+  .chip.inf { background: #fff4e5; color: #b54708; border-color: #fed7aa; }
+  .chip.esp { background: #f6eefe; color: #7a35c9; border-color: #e2c9fb; }
+  .leyenda { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+  .aviso { background: #fffaeb; border: 1px solid #fedf89; color: #93370d; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 10px; }
+  .aviso.info { background: #eff8ff; border-color: #b2ddff; color: #194185; }
+  .cabecera-cadena { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .corte-par { font-size: 13px; color: var(--muted); }
+  .corte-par b { color: var(--ink); }
+  .flechas { color: var(--accent); font-weight: 700; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 4px; background: #eef2f7; color: #475467; }
+  .badge.alta { background: #e7f8f0; color: #067647; }
+  .badge.baja { background: #fef0ef; color: #b42318; }
+  .badge.corp { background: #fff4e5; color: #b54708; }
+  .positivo { color: #067647; }
+  .negativo { color: #b42318; }
+  .lista { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; }
+  .lista li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 4px; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .lista li:last-child { border-bottom: 0; }
+  .detalle { margin-top: 10px; padding: 12px; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; }
+  .detalle h3 { margin: 0 0 6px; font-size: 15px; }
+  .detalle dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; }
+  .detalle dt { color: var(--muted); }
+  .detalle dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .hecho-mini { border-left: 3px solid var(--accent); padding: 6px 10px; margin: 6px 0; background: #f8fafc; }
+  .hecho-mini .t { font-weight: 600; }
+  .hecho-mini .f { color: var(--muted); font-size: 12px; }
+  .hecho-mini a { color: var(--accent); font-size: 12px; }
+
+  /* --- índice inverso: hecho → valores afectados --- */
+  .indice-hechos { display: grid; gap: 10px; }
+  .indice-hecho { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fbfcfe; }
+  .indice-hecho > .cab { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .indice-hecho .fecha { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; }
+  .indice-hecho .tit { font-weight: 600; }
+  .indice-hecho .estado { font-size: 11px; color: var(--muted); margin-left: auto; }
+  .indice-hecho ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+  .afectado { width: 100%; display: grid; grid-template-columns: 92px 1fr auto; gap: 8px; align-items: baseline; text-align: left;
+              background: #fff; border-radius: 7px; padding: 6px 9px; cursor: pointer; font: inherit; color: inherit;
+              border: 1px solid #eef1f6; }
+  .afectado:hover:not([disabled]) { border-color: var(--accent); background: #f5f8ff; }
+  .afectado[disabled] { cursor: default; opacity: .72; }
+  .afectado .tk { font-weight: 700; font-size: 12px; }
+  .afectado .nm { color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .afectado .w { font-variant-numeric: tabular-nums; font-size: 12px; }
+  .afectado .w .sub { color: var(--muted); }
+  .sin-afectados { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+  .veredicto.small { font-size: 10px; padding: 2px 7px; margin: 0; }
+  .tabla-scroll { max-height: 520px; overflow: auto; }
+
+  /* --- cadena de un solo valor --- */
+  .cadena-empresa { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); }
+  .cadena-empresa h4 { margin: 0 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  .veredicto { display: inline-block; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin: 2px 0 6px; }
+  .veredicto.precio { background: #e8f1ff; color: #1d4ed8; }
+  .veredicto.corporativa { background: #fff4e5; color: #b54708; }
+  .veredicto.linea { background: #f6eefe; color: #7a35c9; }
+  .veredicto.documentado { background: #e7f8f0; color: #067647; }
+  .veredicto.residuo { background: #fef0ef; color: #b42318; }
+  .cadena-nodos { list-style: none; margin: 8px 0 0; padding: 0 0 0 14px; border-left: 2px solid var(--line); }
+  .cadena-nodos li { position: relative; padding: 0 0 12px 12px; font-size: 13px; }
+  .cadena-nodos li::before { content: ""; position: absolute; left: -19px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .cadena-nodos li.obs::before { background: #344054; }
+  .cadena-nodos li.mec::before { background: #1d4ed8; }
+  .cadena-nodos li.inf::before { background: #b54708; }
+  .cadena-nodos li.esp::before { background: #7a35c9; }
+  .cadena-nodos .et { font-weight: 600; }
+  .cadena-nodos .val { font-variant-numeric: tabular-nums; margin-left: 6px; }
+  .cadena-nodos .meta { color: var(--muted); font-size: 12px; }
+  .cadena-nodos a { color: var(--accent); font-size: 12px; }
+
   @media (max-width: 900px) {
     .kpis { grid-template-columns: repeat(2, 1fr); }
     .grid { grid-template-columns: 1fr; }
@@ -60,14 +141,23 @@
 <body>
 <header>
   <h1>Visualizador · MSCI World</h1>
-  <p>Carga el CSV de posiciones para explorar pesos, concentración y categorías.</p>
-  <label class="file-btn" for="file">Cargar CSV</label>
-  <input id="file" type="file" accept=".csv,text/csv" />
+  <p>Un corte para ver cómo está el índice. Dos cortes para explicar por qué cambió.</p>
+  <div class="loaders">
+    <label class="file-btn" for="file">Cargar CSV de cartera</label>
+    <input id="file" type="file" accept=".csv,text/csv" />
+    <label class="file-btn alt" for="file-analisis">Cargar análisis (JSON)</label>
+    <input id="file-analisis" type="file" accept=".json,application/json" />
+  </div>
   <div id="status">Esperando archivo…</div>
   <div id="error" class="error" hidden></div>
+  <nav class="tabs">
+    <button id="tab-cartera" class="active" type="button">Cartera · un corte</button>
+    <button id="tab-cadena" type="button">¿Por qué cambió?</button>
+  </nav>
 </header>
 
 <main>
+  <div id="view-cartera">
   <div id="empty">Selecciona <strong>Cargar CSV</strong> para empezar. Ejemplo: <code>msci_world_holdings_2026-11-30.csv</code></div>
 
   <div id="content" hidden>
@@ -138,6 +228,130 @@
       </div>
     </section>
   </div>
+  </div><!-- /view-cartera -->
+
+  <section id="view-cadena" hidden>
+    <div id="cadena-empty" class="card">
+      <h2>Explicar el cambio, no adivinarlo</h2>
+      <p class="desc">
+        Carga el JSON que genera <code>scripts/atribucion.py</code>. Compara dos cortes de cartera y
+        reparte cada cambio de peso en tres cubos: lo que explica el precio, lo que explica la divisa
+        y lo que no explica ninguna de las dos.
+      </p>
+      <div class="leyenda">
+        <span class="chip obs">Observado</span> dato publicado ·
+        <span class="chip mec">Mecánico</span> calculado por identidad ·
+        <span class="chip inf">Inferido</span> con evidencia, sin prueba ·
+        <span class="chip esp">Especulado</span> contexto, nunca causa
+      </div>
+      <div id="status-cadena" class="corte-par">Esperando análisis…</div>
+    </div>
+
+    <div id="cadena-content" hidden>
+      <div class="cabecera-cadena">
+        <div>
+          <div class="corte-par" id="cadena-cortes"></div>
+          <div class="corte-par" id="cadena-meta"></div>
+        </div>
+        <div class="leyenda">
+          <span class="chip obs">Observado</span>
+          <span class="chip mec">Mecánico</span>
+          <span class="chip inf">Inferido</span>
+          <span class="chip esp">Especulado</span>
+        </div>
+      </div>
+      <div id="cadena-avisos"></div>
+
+      <section class="kpis">
+        <div class="kpi"><div class="label">Retorno de la cartera</div><div class="value" id="c-retorno">–</div></div>
+        <div class="kpi"><div class="label">Explicado por precio</div><div class="value" id="c-cuota">–</div></div>
+        <div class="kpi"><div class="label">Error mediano · top 100</div><div class="value" id="c-e">–</div></div>
+        <div class="kpi"><div class="label">Acciones corporativas</div><div class="value" id="c-corp">–</div></div>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2>1 · ¿Quién movió el índice?</h2>
+          <p class="desc">Las 20 mayores variaciones de peso. Azul = lo que explica el precio; ámbar = lo que no.</p>
+          <div id="chart-delta" class="chart" style="height:460px"></div>
+        </div>
+
+        <div class="card">
+          <h2>2 · De dónde a dónde va el peso</h2>
+          <p class="desc">Elige una empresa. Cada barra es un tramo de la identidad, no una opinión.</p>
+          <div class="controls"><select id="empresa-sel" style="min-width:280px;flex:1"></select></div>
+          <div id="chart-waterfall" class="chart" style="height:400px"></div>
+          <div id="detalle-empresa" class="detalle"></div>
+          <div id="cadena-empresa" class="cadena-empresa"></div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1">
+          <h2>3 · Cadena de hechos</h2>
+          <p class="desc">Cada nodo es un hecho fechado con fuente. Las flechas son la relación causal declarada. Clic en un nodo para abrir la evidencia.</p>
+          <div id="chart-hechos" class="chart" style="height:400px"></div>
+          <div id="lista-hechos"></div>
+        </div>
+
+        <div class="card" style="grid-column: 1 / -1">
+          <h2>3b · Índice de hechos y valores afectados</h2>
+          <p class="desc">
+            El camino inverso: de cada hecho fechado a los valores que toca. El hecho es
+            <span class="chip obs">observado</span> porque está publicado; el vínculo entre el hecho y el
+            cambio de peso es <span class="chip inf">inferido</span> hasta que los dos cortes lo demuestren.
+            Clic en un valor para ver su cadena.
+          </p>
+          <div id="indice-hechos"></div>
+        </div>
+
+        <div class="card">
+          <h2>4 · Altas y bajas entre los dos cortes</h2>
+          <p class="desc">Solo son relevantes las que superan el ruido de muestreo del fondo (≈ 0,05 %).</p>
+          <div id="lista-altas"></div>
+          <div id="lista-bajas" style="margin-top:14px"></div>
+        </div>
+
+        <div class="card">
+          <h2>5 · Qué no se puede explicar</h2>
+          <p class="desc">Los mayores residuos: o es un hecho del índice, o es el fondo, o es un error de dato. El visor no elige por ti.</p>
+          <div id="lista-residuos"></div>
+        </div>
+      </section>
+
+      <section class="card" id="card-tabla-cadena">
+        <h2>Todas las empresas comparadas</h2>
+        <p class="desc">Clic en una fila para ver su desglose en el gráfico 2.</p>
+        <div class="controls">
+          <input id="buscar-cadena" type="search" placeholder="Buscar por empresa, ticker, sector o país…" />
+          <select id="sector-cadena"><option value="">Todos los sectores</option></select>
+        </div>
+        <div class="tabla-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-k="ticker">Ticker</th>
+                <th data-k="nombre">Empresa</th>
+                <th data-k="sector">Sector</th>
+                <th data-k="pais">País</th>
+                <th data-k="w0" class="num">Peso A</th>
+                <th data-k="w1" class="num">Peso B</th>
+                <th data-k="dw" class="num">Δ pp</th>
+                <th data-k="r_usd" class="num">Retorno</th>
+                <th data-k="explicado_pp" class="num">Explicado</th>
+                <th data-k="residuo" class="num">Residuo</th>
+                <th data-k="e" class="num">e</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-cadena"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="prev-cadena">Anterior</button>
+          <span id="page-cadena"></span>
+          <button id="next-cadena">Siguiente</button>
+        </div>
+      </section>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -428,6 +642,633 @@
     });
   });
   window.addEventListener("resize", () => Object.values(state.charts).forEach((c) => c.resize()));
+})();
+</script>
+
+<script>
+/* ------------------------------------------------------------------
+   Vista "¿Por qué cambió?" · lee el JSON de scripts/atribucion.py
+   Regla de la casa: observado / mecánico / inferido / especulado nunca
+   se mezclan. Todo lo que pinta esta vista sale de un cálculo, no de
+   una interpretación.
+------------------------------------------------------------------- */
+(function () {
+  "use strict";
+
+  const CAD = { d: null, charts: {}, sel: null, buscar: "", sector: "", sortK: "dw", sortDir: -1, page: 1, pageSize: 50 };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const num = (n, d) => (n == null || !isFinite(n)) ? "–" : Number(n).toLocaleString("es-ES", { minimumFractionDigits: d == null ? 2 : d, maximumFractionDigits: d == null ? 2 : d });
+  const signo = (n, d) => (n == null || !isFinite(n)) ? "–" : (n > 0 ? "+" : "") + num(n, d);
+  const pct = (n, d) => (n == null || !isFinite(n)) ? "–" : signo(n * 100, d == null ? 1 : d) + " %";
+  const clase = (n) => (n == null ? "" : n > 0 ? "positivo" : n < 0 ? "negativo" : "");
+
+  function verCual(vista) {
+    $("view-cartera").hidden = vista !== "cartera";
+    $("view-cadena").hidden = vista !== "cadena";
+    $("tab-cartera").classList.toggle("active", vista === "cartera");
+    $("tab-cadena").classList.toggle("active", vista === "cadena");
+    setTimeout(() => Object.values(CAD.charts).forEach((c) => { try { c.resize(); } catch (e) {} }), 30);
+  }
+
+  function grafico(id, opcion) {
+    const el = $(id);
+    if (!el) return;
+    if (!window.echarts) { el.textContent = "ECharts no disponible (hace falta internet la primera vez)."; return; }
+    if (CAD.charts[id]) { CAD.charts[id].dispose(); }
+    const c = echarts.init(el);
+    c.setOption(opcion);
+    CAD.charts[id] = c;
+  }
+
+  /* ------------------------------------------------------------- carga */
+  $("file-analisis").addEventListener("change", async (e) => {
+    const archivo = e.target.files && e.target.files[0];
+    if (!archivo) return;
+    try {
+      const d = JSON.parse(await archivo.text());
+      if (!d || !Array.isArray(d.empresas)) throw new Error("El JSON no tiene la lista 'empresas'.");
+      CAD.d = d;
+      $("cadena-empty").hidden = true;
+      $("cadena-content").hidden = false;
+      $("status-cadena").textContent = "Cargado · " + archivo.name;
+      verCual("cadena");
+      renderTodo();
+    } catch (err) {
+      $("status-cadena").textContent = "No se pudo leer el análisis: " + (err && err.message ? err.message : err);
+    }
+  });
+
+  $("tab-cartera").addEventListener("click", () => verCual("cartera"));
+  $("tab-cadena").addEventListener("click", () => verCual("cadena"));
+
+  /* ------------------------------------------------------------- render */
+  function renderTodo() {
+    const d = CAD.d;
+    const k = d.kpis || {};
+    const rIdx = d.indice ? d.indice.retorno_usd : null;
+
+    $("cadena-cortes").innerHTML =
+      `<b>${esc(d.cortes.a.as_of)}</b> <span class="flechas">→</span> <b>${esc(d.cortes.b.as_of)}</b>` +
+      ` · ${d.cortes.a.n} → ${d.cortes.b.n} valores · ${d.indice ? d.indice.dias + " días" : ""}`;
+    $("cadena-meta").innerHTML =
+      `Cortes: ${esc(d.cortes.a.archivo)} <span class="chip obs">observado</span> ` +
+      `<span class="flechas">→</span> ${esc(d.cortes.b.archivo)} <span class="chip obs">observado</span>` +
+      ` · generado ${esc(d.generado)}`;
+
+    $("cadena-avisos").innerHTML = (d.avisos || []).map((a) => `<div class="aviso">${esc(a)}</div>`).join("");
+
+    $("c-retorno").textContent = pct(rIdx, 2);
+    $("c-cuota").textContent = k.cuota_explicada == null ? "–" : num(k.cuota_explicada * 100, 1) + " %";
+    $("c-e").textContent = k.e_mediana_top100 == null ? "–" : num(k.e_mediana_top100 * 100, 2) + " %";
+    $("c-corp").textContent = (k.n_acciones_corporativas || 0) + " valores";
+
+    dibujarDelta();
+    llenarSelector();
+    dibujarHechos();
+    pintarIndiceHechos();
+    pintarAltasBajas();
+    pintarResiduos();
+    llenarSectores();
+    CAD.page = 1;
+    pintarTabla();
+
+    const inicial = d.empresas.find((e) => e.ticker === "NVDA") || d.empresas[0];
+    if (inicial) seleccionar(inicial.clave);
+  }
+
+  /* ------------------------------------------------- 1 · quién movió */
+  function dibujarDelta() {
+    const filas = CAD.d.empresas.filter((e) => e.explicado_pp != null).slice(0, 20).reverse();
+    grafico("chart-delta", {
+      grid: { left: 12, right: 60, top: 42, bottom: 24, containLabel: true },
+      legend: { data: ["Explicado por precio", "Residuo"], top: 0, left: "center", itemGap: 18 },
+      tooltip: {
+        trigger: "axis", axisPointer: { type: "shadow" },
+        formatter: (ps) => {
+          const f = filas[ps[0].dataIndex];
+          if (!f) return "";
+          return `<b>${esc(f.nombre)}</b> (${esc(f.ticker)})<br/>` +
+            `Peso: ${num(f.w0)} % → ${num(f.w1)} % (${signo(f.dw)} pp)<br/>` +
+            `Retorno en USD: ${pct(f.r_usd)}<br/>` +
+            `Explicado por precio: <b>${signo(f.explicado_pp)} pp</b><br/>` +
+            `Residuo: <b>${signo(f.residuo)} pp</b>`;
+        }
+      },
+      xAxis: { type: "value", name: "pp", nameLocation: "middle", nameGap: 24 },
+      yAxis: { type: "category", data: filas.map((f) => f.ticker) },
+      series: [
+        { name: "Explicado por precio", type: "bar", stack: "t", data: filas.map((f) => f.explicado_pp), itemStyle: { color: "#2f6fed" } },
+        { name: "Residuo", type: "bar", stack: "t", data: filas.map((f) => f.residuo), itemStyle: { color: "#f79009" }, label: { show: true, position: "right", formatter: (p) => signo(p.value, 2) } }
+      ]
+    });
+    CAD.charts["chart-delta"].off("click");
+    CAD.charts["chart-delta"].on("click", (p) => {
+      const f = filas[p.dataIndex];
+      if (f) seleccionar(f.clave);
+    });
+  }
+
+  /* --------------------------------------------------------- selector */
+  function llenarSelector() {
+    const sel = $("empresa-sel");
+    const filas = CAD.d.empresas
+      .slice().sort((a, b) => Math.abs(b.dw) - Math.abs(a.dw))
+      .map((e) => `<option value="${esc(e.clave)}">${esc(e.ticker)} · ${esc(e.nombre)} (${signo(e.dw)} pp)</option>`);
+    const lineas = (CAD.d.renombrados || []).map((r) =>
+      `<option value="${esc(r.clave1)}">${esc(r.ticker0)} → ${esc(r.ticker1)} · ${esc(r.nombre)} (cambio de línea)</option>`);
+    const conCadena = {};
+    (CAD.d.cadenas || []).forEach((c) => { conCadena[c.clave] = c; });
+    const extremos = (CAD.d.altas || []).map((a) => ({ ...a, tipo: "alta" }))
+      .concat((CAD.d.bajas || []).map((b) => ({ ...b, tipo: "baja" })))
+      .filter((x) => conCadena[x.clave])
+      .map((x) => `<option value="${esc(x.clave)}">${esc(x.ticker)} · ${esc(x.nombre)} (${x.tipo === "alta" ? "entra" : "sale"})</option>`);
+    sel.innerHTML = filas.concat(lineas, extremos).join("");
+  }
+
+  function seleccionar(clave) {
+    const e = CAD.d.empresas.find((x) => x.clave === clave);
+    const ren = (CAD.d.renombrados || []).find((r) => r.clave1 === clave);
+    const extremo = e || ren ? null
+      : (CAD.d.altas || []).map((a) => ({ ...a, tipo: "alta" }))
+          .concat((CAD.d.bajas || []).map((b) => ({ ...b, tipo: "baja" })))
+          .find((x) => x.clave === clave);
+    if (!e && !ren && !extremo) return;
+    CAD.sel = e || null;
+    $("empresa-sel").value = clave;
+    if (e) {
+      dibujarCascada(e);
+      pintarDetalle(e);
+    } else {
+      if (CAD.charts["chart-waterfall"]) {
+        try { CAD.charts["chart-waterfall"].dispose(); } catch (err) {}
+        delete CAD.charts["chart-waterfall"];
+      }
+      $("chart-waterfall").innerHTML = ren
+        ? '<p class="desc" style="padding:24px">Cambio de línea: el valor no entra ni sale de la cartera, ' +
+          'así que no hay cascada de peso que dibujar. La cadena de abajo cuenta qué pasó.</p>'
+        : '<p class="desc" style="padding:24px">Solo aparece en uno de los dos cortes: no hay identidad de peso ' +
+          'que descomponer. La cadena de abajo muestra lo que se sabe y lo que no.</p>';
+      if (ren) pintarDetalleRenombrado(ren);
+      else pintarDetalleExtremo(extremo);
+    }
+    pintarCadena({ clave });
+  }
+
+  function pintarDetalleExtremo(x) {
+    const entra = x.tipo === "alta";
+    const cadena = (CAD.d.cadenas || []).find((c) => c.clave === x.clave);
+    const porque = cadena
+      ? ({
+          precio: "el precio no explica por qué solo aparece en un corte",
+          residuo: "residuo sin atribuir",
+          sin_causa: "residuo sin atribuir",
+          sin_datos: "sin datos suficientes",
+          accion_corporativa: "acción corporativa detectada",
+          hecho_documentado: "hay un hecho fechado que lo cita (ver cadena)",
+          cambio_linea: "cambio de línea, no alta ni baja real"
+        }[cadena.veredicto] || cadena.veredicto)
+      : "sin cadena detallada";
+    const nota = cadena && cadena.veredicto === "hecho_documentado"
+      ? '<p class="desc" style="margin:8px 0 0">Hay un hecho publicado que lo explica, pero los dos cortes ' +
+        'no demuestran el reparto exacto. La cadena de abajo separa lo observado de lo inferido.</p>'
+      : `<p class="desc" style="margin:8px 0 0">Un peso de ${num(x.peso)} % está por debajo del ruido de muestreo ` +
+        'del fondo. Puede ser una entrada real y pequeña o una diferencia de cómo se publica la cartera.</p>';
+    $("detalle-empresa").innerHTML =
+      `<h3>${esc(x.nombre)} <span class="badge">${esc(x.ticker)}</span> ` +
+      `<span class="badge">${esc(x.divisa)}</span> <span class="badge">${entra ? "entra" : "sale"}</span></h3>` +
+      `<dl>
+        <dt>Peso ${entra ? "en B" : "en A"} <span class="chip obs">observado</span></dt><dd>${num(x.peso)} %</dd>
+        <dt>${entra ? "No estaba en A" : "Ya no está en B"}</dt><dd>observado en el otro corte</dd>
+        <dt>¿Por qué?</dt><dd>${esc(porque)}</dd>
+      </dl>` + nota;
+  }
+
+  function pintarDetalleRenombrado(r) {
+    $("detalle-empresa").innerHTML =
+      `<h3>${esc(r.nombre)} <span class="badge">${esc(r.ticker0)} → ${esc(r.ticker1)}</span> ` +
+      `<span class="badge">${esc(r.divisa)}</span></h3>` +
+      `<dl>
+        <dt>Peso en A <span class="chip obs">observado</span></dt><dd>${num(r.w0)} %</dd>
+        <dt>Peso en B <span class="chip obs">observado</span></dt><dd>${num(r.w1)} %</dd>
+        <dt>Cambio</dt><dd>${signo(r.dw)} pp</dd>
+        <dt>Precio en USD <span class="chip inf">inferido</span></dt>
+        <dd>${num(r.precio_usd0)} → ${num(r.precio_usd1)}</dd>
+      </dl>`;
+  }
+
+  $("empresa-sel").addEventListener("change", (ev) => seleccionar(ev.target.value));
+
+  /* -------------------------------------------------------- 2 · cascada */
+  function dibujarCascada(e) {
+    const rIdx = CAD.d.indice.retorno_usd;
+    const w0 = e.w0, w1 = e.w1;
+    const tramos = [{ nombre: "Peso " + CAD.d.cortes.a.as_of.slice(0, 7), tipo: "total", valor: w0 }];
+
+    if (e.r_local != null && e.r_fx != null) {
+      const trasLocal = w0 * (1 + e.r_local) / (1 + rIdx);
+      tramos.push({ nombre: "Acción (divisa local)", tipo: "delta", valor: trasLocal - w0 });
+      const trasDivisa = w0 * (1 + e.r_local) * (1 + e.r_fx) / (1 + rIdx);
+      tramos.push({ nombre: "Divisa", tipo: "delta", valor: trasDivisa - trasLocal });
+      tramos.push({ nombre: "Índice / fondo", tipo: "residuo", valor: w1 - trasDivisa });
+    } else {
+      const modelo = w0 * (1 + e.r_usd) / (1 + rIdx);
+      tramos.push({ nombre: "Precio (USD)", tipo: "delta", valor: modelo - w0 });
+      tramos.push({ nombre: "Índice / fondo", tipo: "residuo", valor: w1 - modelo });
+    }
+    tramos.push({ nombre: "Peso " + CAD.d.cortes.b.as_of.slice(0, 7), tipo: "total", valor: w1 });
+
+    let acumulado = 0;
+    const base = [], alto = [], colores = [], etiquetas = [];
+    tramos.forEach((t, i) => {
+      if (t.tipo === "total") {
+        base.push(0); alto.push(Math.abs(t.valor));
+        colores.push("#344054"); etiquetas.push(num(t.valor));
+        acumulado = t.valor;
+      } else {
+        const inicio = acumulado;
+        acumulado = inicio + t.valor;
+        base.push(Math.min(inicio, acumulado));
+        alto.push(Math.abs(t.valor));
+        colores.push(t.valor >= 0 ? (t.tipo === "residuo" ? "#f79009" : "#2f6fed") : (t.tipo === "residuo" ? "#f9b45e" : "#d94f4f"));
+        etiquetas.push(signo(t.valor));
+      }
+    });
+
+    grafico("chart-waterfall", {
+      grid: { left: 12, right: 20, top: 24, bottom: 70, containLabel: true },
+      tooltip: {
+        trigger: "axis", axisPointer: { type: "shadow" },
+        formatter: (ps) => `${esc(tramos[ps[0].dataIndex].nombre)}<br/><b>${etiquetas[ps[0].dataIndex]} pp</b>`
+      },
+      xAxis: { type: "category", data: tramos.map((t) => t.nombre), axisLabel: { interval: 0, rotate: 18, fontSize: 11 } },
+      yAxis: { type: "value", name: "Peso %", nameLocation: "middle", nameGap: 34 },
+      series: [
+        { type: "bar", stack: "wf", silent: true, itemStyle: { color: "transparent" }, data: base, emphasis: { disabled: true } },
+        {
+          type: "bar", stack: "wf", data: alto.map((v, i) => ({ value: v, itemStyle: { color: colores[i] } })),
+          label: { show: true, position: "top", formatter: (p) => etiquetas[p.dataIndex], fontSize: 11 }
+        }
+      ]
+    });
+  }
+
+  function pintarDetalle(e) {
+    const filas = [
+      ["Peso inicial", `${num(e.w0)} %`, "obs"],
+      ["Peso final", `${num(e.w1)} %`, "obs"],
+      ["Cambio", `${signo(e.dw)} pp`, "mec"],
+      ["Retorno en USD", pct(e.r_usd), "mec"],
+      ["· por la acción en su divisa", e.r_local == null ? "sin desglose" : pct(e.r_local), "mec"],
+      ["· por la divisa", e.r_fx == null ? "sin desglose" : pct(e.r_fx), "mec"],
+      ["Peso esperado solo por precio", e.w_modelo == null ? "–" : `${num(e.w_modelo)} %`, "mec"],
+      ["Explicado por precio", `${signo(e.explicado_pp)} pp`, "mec"],
+      ["Residuo (índice / fondo)", `${signo(e.residuo)} pp`, "mec"],
+      ["Factor e", e.e == null ? "–" : num(e.e, 4), "mec"]
+    ];
+    const chips = { obs: "observado", mec: "mecánico" };
+    $("detalle-empresa").innerHTML =
+      `<h3>${esc(e.nombre)} <span class="badge">${esc(e.ticker)}</span> ` +
+      `<span class="badge">${esc(e.divisa)}</span> <span class="badge">${esc(e.pais)}</span></h3>` +
+      `<dl>${filas.map((f) => `<dt>${esc(f[0])} <span class="chip ${f[2]}">${chips[f[2]]}</span></dt><dd>${esc(f[1])}</dd>`).join("")}</dl>` +
+      (e.sin_desglose ? `<div class="aviso" style="margin-top:10px">${esc(e.sin_desglose)}</div>` : "") +
+      (e.posible_accion_corporativa ? `<div class="aviso" style="margin-top:10px">Peso y precio se contradicen: probable split o acción corporativa. El modelo de precio no se aplica.</div>` : "");
+  }
+
+  /* ------------------------------------- 2b · la cadena de un solo valor */
+  const VEREDICTOS = {
+    precio: ["Explicado por el precio", "precio"],
+    residuo: ["Residuo sin atribuir", "residuo"],
+    sin_causa: ["Residuo sin atribuir", "residuo"],
+    sin_datos: ["Sin datos suficientes", "residuo"],
+    accion_corporativa: ["Acción corporativa", "corporativa"],
+    hecho_documentado: ["Hecho documentado", "documentado"],
+    cambio_linea: ["Cambio de línea", "linea"]
+  };
+  const TIPOS_NODO = {
+    observado: ["obs", "observado"],
+    mecanico: ["mec", "mecánico"],
+    inferido: ["inf", "inferido"],
+    especulado: ["esp", "especulado"]
+  };
+
+  function valorNodo(n) {
+    if (n.valor == null) return "";
+    if (n.unidad === "%") return num(n.valor, 2) + " %";
+    if (n.unidad === "pp") return signo(n.valor, 2) + " pp";
+    if (n.unidad === "ratio") return pct(n.valor, 2);
+    if (n.unidad === "factor") return "×" + num(n.valor, 0);
+    return num(n.valor, 2) + (n.unidad ? " " + n.unidad : "");
+  }
+
+  function pintarCadena(e) {
+    const caja = $("cadena-empresa");
+    const cadena = (CAD.d.cadenas || []).find((c) => c.clave === e.clave);
+    if (!cadena) {
+      caja.innerHTML = `<h4>Cadena de este valor</h4>
+        <p class="desc" style="margin:0">Sin cadena detallada. Solo se generan para los 50 mayores movimientos,
+        los residuos con señal, las altas y bajas y las acciones corporativas. La tabla tiene todos los valores.</p>`;
+      return;
+    }
+    const par = VEREDICTOS[cadena.veredicto] || [cadena.veredicto, "residuo"];
+    const nodos = (cadena.nodos || []).map((n) => {
+      const t = TIPOS_NODO[n.tipo] || ["obs", n.tipo];
+      const fechas = [
+        n.fecha ? "anuncio " + n.fecha : "",
+        n.fecha_efecto ? "efecto " + n.fecha_efecto : ""
+      ].filter(Boolean).join(" · ");
+      return `<li class="${t[0]}">
+        <span class="et">${esc(n.etiqueta)}</span> <span class="chip ${t[0]}">${t[1]}</span>` +
+        (n.valor == null ? "" : `<span class="val">${esc(valorNodo(n))}</span>`) +
+        (n.detalle ? `<div class="meta">${esc(n.detalle)}</div>` : "") +
+        (fechas ? `<div class="meta">${esc(fechas)}</div>` : "") +
+        (n.fuente ? (/^https?:/i.test(n.fuente)
+          ? `<a href="${esc(n.fuente)}" target="_blank" rel="noopener">fuente</a>`
+          : `<div class="meta">fuente: ${esc(n.fuente)}</div>`) : "") +
+        `</li>`;
+    }).join("");
+    caja.innerHTML = `<h4>Cadena de este valor</h4>
+      <span class="veredicto ${par[1]}">${esc(par[0])}</span>
+      <p class="desc" style="margin:0 0 4px">${esc(cadena.explicacion || "")}</p>
+      <ul class="cadena-nodos">${nodos}</ul>`;
+  }
+
+  /* --------------------------------------------------------- 3 · hechos */
+  function dibujarHechos() {
+    const hechos = CAD.d.hechos || [];
+    const porId = {};
+    hechos.forEach((h) => { porId[h.id] = h; });
+
+    const profundidad = (h, visto) => {
+      const p = h.causa_padre;
+      if (!p || !porId[p] || visto.has(p)) return 0;
+      visto.add(p);
+      return 1 + profundidad(porId[p], visto);
+    };
+
+    const nodos = hechos.map((h, i) => ({
+      id: h.id,
+      name: (h.titulo || h.id).slice(0, 46),
+      x: profundidad(h, new Set([h.id])) * 260,
+      y: i * 96,
+      titulo: h.titulo || h.id,
+      tipo: h.tipo || "",
+      evidencia: h.evidencia || "",
+      itemStyle: { color: h.fuera_de_ventana ? "#98a2b3" : (h.tipo === "implementacion" ? "#7a35c9" : h.tipo === "revision_indice" ? "#2f6fed" : "#12b76a") }
+    }));
+    const aristas = hechos.filter((h) => h.causa_padre && porId[h.causa_padre]).map((h) => ({
+      source: h.causa_padre, target: h.id,
+      label: { show: true, formatter: "causa", fontSize: 9, color: "#98a2b3" },
+      lineStyle: { color: "#98a2b3", curveness: 0.12, width: 1.4 },
+      symbol: ["none", "arrow"], symbolSize: 7
+    }));
+
+    if (!hechos.length) {
+      $("chart-hechos").innerHTML = '<p class="desc" style="padding:20px">No hay hechos registrados para este periodo.</p>';
+      $("lista-hechos").innerHTML = "";
+      return;
+    }
+
+    grafico("chart-hechos", {
+      tooltip: {
+        formatter: (p) => p.dataType === "node"
+          ? `<b>${esc(p.data.titulo)}</b><br/>${esc(p.data.tipo)}<br/><span style="color:#98a2b3">clic para abrir la fuente</span>`
+          : ""
+      },
+      series: [{
+        type: "graph", layout: "none", roam: true, edgeSymbolSize: 7,
+        data: nodos, edges: aristas,
+        label: { show: true, position: "bottom", fontSize: 11, width: 200, overflow: "break", color: "#344054" },
+        lineStyle: { color: "#98a2b3" },
+        emphasis: { focus: "adjacency" }
+      }]
+    });
+    const chart = CAD.charts["chart-hechos"];
+    chart.off("click");
+    chart.on("click", (p) => {
+      if (p.dataType !== "node") return;
+      const h = porId[p.data.id];
+      if (h && h.evidencia) window.open(h.evidencia, "_blank", "noopener");
+    });
+
+    $("lista-hechos").innerHTML = hechos.map((h) => {
+      const fechas = [h.fecha_anuncio ? "anuncio " + h.fecha_anuncio : "", h.fecha_efecto ? "efecto " + h.fecha_efecto : ""].filter(Boolean).join(" · ");
+      const afectados = (h.afectados || []).map((a) => `${esc(a.ticker)} ${a.w1 != null ? num(a.w1) + " %" : ""}`).join(", ");
+      return `<div class="hecho-mini">
+        <div class="t">${esc(h.titulo || h.id)} <span class="badge">${esc(h.tipo || "")}</span> <span class="chip obs">observado</span></div>
+        <div class="f">${esc(fechas)}${h.confianza ? " · confianza " + esc(h.confianza) : ""}${afectados ? " · citados: " + afectados : ""}</div>
+        ${h.detalle ? `<div class="f">${esc(h.detalle)}</div>` : ""}
+        ${h.evidencia ? `<a href="${esc(h.evidencia)}" target="_blank" rel="noopener">fuente</a>` : ""}
+      </div>`;
+    }).join("");
+  }
+
+  /* ------------------------------ 3b · índice inverso: hecho → valores */
+  function claveDeTicker(ticker) {
+    const t = String(ticker);
+    const e = CAD.d.empresas.find((x) => String(x.ticker) === t);
+    if (e) return e.clave;
+    const r = (CAD.d.renombrados || []).find((x) => String(x.ticker0) === t || String(x.ticker1) === t);
+    if (r) return r.clave1;
+    const extremo = (CAD.d.altas || []).concat(CAD.d.bajas || []).find((x) => String(x.ticker) === t);
+    return extremo ? extremo.clave : null;
+  }
+
+  function textoPeso(a) {
+    if (a.w0 != null && a.w1 != null) {
+      return `${num(a.w0)} % <span class="sub">→ ${num(a.w1)} % (${signo(a.dw)} pp)</span>`;
+    }
+    if (a.w1 != null) return `entra con ${num(a.w1)} %`;
+    if (a.w0 != null) return `sale desde ${num(a.w0)} %`;
+    return "<span class=\"sub\">sin peso comparable</span>";
+  }
+
+  function pintarIndiceHechos() {
+    const caja = $("indice-hechos");
+    const hechos = (CAD.d.hechos || []).slice().sort((a, b) =>
+      String(a.fecha_anuncio || a.fecha_efecto || "9999").localeCompare(String(b.fecha_anuncio || b.fecha_efecto || "9999")));
+    const cadenas = {};
+    (CAD.d.cadenas || []).forEach((c) => { cadenas[c.clave] = c; });
+
+    let vinculos = 0;
+    const citadas = new Set();
+    const bloques = hechos.map((h) => {
+      const fechas = [h.fecha_anuncio ? "anuncio " + h.fecha_anuncio : "",
+                      h.fecha_efecto ? "efecto " + h.fecha_efecto : ""].filter(Boolean).join(" · ");
+      const filas = (h.afectados || []).map((a) => {
+        const clave = claveDeTicker(a.ticker);
+        const cadena = clave ? cadenas[clave] : null;
+        if (cadena) { vinculos++; citadas.add(clave); }
+        const par = cadena ? (VEREDICTOS[cadena.veredicto] || [cadena.veredicto, "residuo"]) : null;
+        const etiqueta = `<button class="afectado"${cadena ? ` data-clave="${esc(clave)}"` : ` disabled title="Sin cadena detallada para este valor"`}>
+            <span class="tk">${esc(a.ticker)}</span>
+            <span class="nm">${esc(a.nombre || "")}</span>
+            <span class="w">${textoPeso(a)}</span>
+          </button>`;
+        const nota = cadena ? "" : ' <span class="f" style="color:var(--muted);font-size:11px">sin cadena</span>';
+        return `<li>${etiqueta}${nota}${par ? ` <span class="veredicto small ${par[1]}">${esc(par[0])}</span>` : ""}
+          ${a.estado ? `<div class="f" style="color:var(--muted);font-size:11px;margin:2px 0 0 9px">${esc(a.estado)}</div>` : ""}</li>`;
+      }).join("");
+      return `<div class="indice-hecho">
+        <div class="cab">
+          <span class="fecha">${esc(fechas || "sin fecha")}</span>
+          <span class="tit">${esc(h.titulo || h.id)}</span>
+          <span class="badge">${esc(h.tipo || "")}</span>
+          ${h.evidencia ? `<a href="${esc(h.evidencia)}" target="_blank" rel="noopener" style="font-size:12px">fuente</a>` : ""}
+          ${h.estado_periodo ? `<span class="estado">${esc(h.estado_periodo)}</span>` : ""}
+        </div>
+        ${filas ? `<ul>${filas}</ul>`
+                : `<p class="sin-afectados">Ningún valor de la cartera queda citado por este hecho en el periodo.</p>`}
+      </div>`;
+    }).join("");
+
+    const empresasPorClave = {};
+    (CAD.d.empresas || []).forEach((e) => { empresasPorClave[e.clave] = e; });
+    const corporativas = (CAD.d.cadenas || [])
+      .filter((c) => c.veredicto === "accion_corporativa" && !citadas.has(c.clave));
+    const bloqueCorp = corporativas.length
+      ? `<div class="indice-hecho">
+          <div class="cab">
+            <span class="fecha">detectado entre los dos cortes</span>
+            <span class="tit">Acciones corporativas sin hecho publicado</span>
+            <span class="chip inf">inferido</span>
+            <span class="estado">cantidad y precio se mueven en proporción inversa</span>
+          </div>
+          <ul>${corporativas.map((c) => {
+            const e = empresasPorClave[c.clave] || {};
+            const factor = e.split ? `split ×${num(e.split, 0)} · ` : "";
+            return `<li>
+              <button class="afectado" data-clave="${esc(c.clave)}">
+                <span class="tk">${esc(c.ticker)}</span>
+                <span class="nm">${esc(c.nombre || "")}</span>
+                <span class="w">${factor}${signo(c.dw)} pp</span>
+              </button>
+              <span class="veredicto small corporativa">Acción corporativa</span>
+            </li>`;
+          }).join("")}</ul>
+        </div>`
+      : "";
+
+    if (!bloques && !bloqueCorp) {
+      caja.innerHTML = '<p class="sin-afectados">No hay hechos registrados para este periodo.</p>';
+      return;
+    }
+
+    caja.innerHTML =
+      `<p class="desc" style="margin:0 0 4px">${hechos.length} hechos · ${vinculos} vínculos con valores comparados` +
+      `${corporativas.length ? ` · ${corporativas.length} acciones corporativas detectadas` : ""}.</p>` +
+      `<div class="indice-hechos">${bloques}${bloqueCorp}</div>`;
+
+    caja.querySelectorAll(".afectado[data-clave]").forEach((b) => {
+      b.addEventListener("click", () => {
+        seleccionar(b.getAttribute("data-clave"));
+        $("chart-waterfall").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+
+  /* ------------------------------------------------- 4 · altas y bajas */
+  function pintarAltasBajas() {
+    const umbral = 0.05;
+    const altas = (CAD.d.altas || []).filter((a) => a.peso >= umbral).sort((a, b) => b.peso - a.peso);
+    const bajas = (CAD.d.bajas || []).filter((a) => a.peso >= umbral).sort((a, b) => b.peso - a.peso);
+    const filtradas = { altas: (CAD.d.altas || []).length - altas.length, bajas: (CAD.d.bajas || []).length - bajas.length };
+
+    const fila = (a, clase) => `<li><span>${esc(a.nombre)} <span class="badge">${esc(a.ticker)}</span></span><span class="${clase}">${num(a.peso)} %</span></li>`;
+    $("lista-altas").innerHTML =
+      `<h3 style="font-size:14px;margin:0 0 6px">Entran <span class="badge alta">${altas.length}</span></h3>` +
+      `<ul class="lista">${altas.map((a) => fila(a, "positivo")).join("") || "<li>Ninguna por encima del umbral</li>"}</ul>` +
+      (filtradas.altas ? `<p class="desc">+ ${filtradas.altas} micro-posiciones (&lt; ${umbral} %): ruido de muestreo o ticker distinto.</p>` : "");
+    $("lista-bajas").innerHTML =
+      `<h3 style="font-size:14px;margin:0 0 6px">Salen <span class="badge baja">${bajas.length}</span></h3>` +
+      `<ul class="lista">${bajas.map((a) => fila(a, "negativo")).join("") || "<li>Ninguna por encima del umbral</li>"}</ul>` +
+      (filtradas.bajas ? `<p class="desc">+ ${filtradas.bajas} micro-posiciones (&lt; ${umbral} %): ruido de muestreo o ticker distinto.</p>` : "");
+  }
+
+  /* ------------------------------------------------------ 5 · residuos */
+  function pintarResiduos() {
+    const filas = CAD.d.empresas
+      .filter((e) => e.residuo != null)
+      .sort((a, b) => Math.abs(b.residuo) - Math.abs(a.residuo))
+      .slice(0, 12);
+    $("lista-residuos").innerHTML = `<ul class="lista">${filas.map((e) => `
+      <li>
+        <span>${esc(e.nombre)} <span class="badge">${esc(e.ticker)}</span></span>
+        <span class="${clase(e.residuo)}">${signo(e.residuo)} pp <span class="badge">e ${num(e.e, 3)}</span></span>
+      </li>`).join("")}</ul>
+      <p class="desc" style="margin-top:8px">Un residuo grande sin hecho que lo explique es una pregunta abierta, no una respuesta.</p>`;
+  }
+
+  /* ------------------------------------------------------------ tabla */
+  function llenarSectores() {
+    const sectores = Array.from(new Set(CAD.d.empresas.map((e) => e.sector).filter(Boolean))).sort((a, b) => a.localeCompare(b, "es"));
+    $("sector-cadena").innerHTML = '<option value="">Todos los sectores</option>' + sectores.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join("");
+  }
+
+  function pintarTabla() {
+    const q = CAD.buscar.trim().toLowerCase();
+    let arr = CAD.d.empresas.filter((e) => {
+      const okSector = !CAD.sector || e.sector === CAD.sector;
+      const okQ = !q || (e.nombre + " " + e.ticker + " " + e.sector + " " + e.pais).toLowerCase().includes(q);
+      return okSector && okQ;
+    });
+    const k = CAD.sortK;
+    arr.sort((a, b) => {
+      const va = a[k], vb = b[k];
+      if (va == null) return 1;
+      if (vb == null) return -1;
+      const c = typeof va === "string" ? va.localeCompare(vb, "es") : va - vb;
+      return c * CAD.sortDir;
+    });
+    const paginas = Math.max(1, Math.ceil(arr.length / CAD.pageSize));
+    if (CAD.page > paginas) CAD.page = paginas;
+    const trozo = arr.slice((CAD.page - 1) * CAD.pageSize, CAD.page * CAD.pageSize);
+
+    $("tbody-cadena").innerHTML = trozo.map((e) => `
+      <tr data-clave="${esc(e.clave)}" style="cursor:pointer">
+        <td>${esc(e.ticker)} ${e.posible_accion_corporativa ? '<span class="badge corp">split?</span>' : ""}</td>
+        <td>${esc(e.nombre)}</td>
+        <td>${esc(e.sector)}</td>
+        <td>${esc(e.pais)}</td>
+        <td class="num">${num(e.w0)}</td>
+        <td class="num">${num(e.w1)}</td>
+        <td class="num ${clase(e.dw)}">${signo(e.dw)}</td>
+        <td class="num ${clase(e.r_usd)}">${pct(e.r_usd, 1)}</td>
+        <td class="num ${clase(e.explicado_pp)}">${signo(e.explicado_pp)}</td>
+        <td class="num ${clase(e.residuo)}">${signo(e.residuo)}</td>
+        <td class="num">${e.e == null ? "–" : num(e.e, 3)}</td>
+      </tr>`).join("") || '<tr><td colspan="11">Sin resultados</td></tr>';
+
+    $("page-cadena").textContent = `Página ${CAD.page} de ${paginas} · ${arr.length.toLocaleString("es-ES")} resultados`;
+    $("prev-cadena").disabled = CAD.page <= 1;
+    $("next-cadena").disabled = CAD.page >= paginas;
+    document.querySelectorAll("#card-tabla-cadena th[data-k]").forEach((th) => {
+      th.textContent = th.textContent.replace(/ [▲▼]$/, "") + (th.dataset.k === k ? (CAD.sortDir > 0 ? " ▲" : " ▼") : "");
+    });
+    document.querySelectorAll("#tbody-cadena tr[data-clave]").forEach((tr) => {
+      tr.addEventListener("click", () => {
+        seleccionar(tr.dataset.clave);
+        $("chart-waterfall").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  }
+
+  $("buscar-cadena").addEventListener("input", (e) => { CAD.buscar = e.target.value; CAD.page = 1; pintarTabla(); });
+  $("sector-cadena").addEventListener("change", (e) => { CAD.sector = e.target.value; CAD.page = 1; pintarTabla(); });
+  $("prev-cadena").addEventListener("click", () => { if (CAD.page > 1) { CAD.page--; pintarTabla(); } });
+  $("next-cadena").addEventListener("click", () => { CAD.page++; pintarTabla(); });
+  document.querySelectorAll("#card-tabla-cadena th[data-k]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.k;
+      if (CAD.sortK === k) CAD.sortDir *= -1;
+      else { CAD.sortK = k; CAD.sortDir = (k === "nombre" || k === "ticker" || k === "sector" || k === "pais") ? 1 : -1; }
+      CAD.page = 1;
+      pintarTabla();
+    });
+  });
+
+  window.addEventListener("resize", () => Object.values(CAD.charts).forEach((c) => { try { c.resize(); } catch (e) {} }));
 })();
 </script>
 </body>

@@ -1,0 +1,573 @@
+{
+  "version": 1,
+  "actualizado": "2026-11-30T22:21:07Z",
+  "casos": [
+    {
+      "tipo": "caso",
+      "titulo": "El espejismo de KEYENCE: un split de 5× hace que el precio parezca caer un 81,7 % pero el peso apenas se mueve",
+      "resumen": "En 2026-10-09→2026-11-27 (MSCI World, 49 días), KEYENCE (6861, JPY) muestra r_usd_sin_ajustar −81,70 % por un split 5× (16–19 nov 2026), mientras r_usd ajustado es −8,51 %. El peso pasa de 0,11 % a 0,10 % (dw −0,01 pp); explicado_pp −0,00321 pp, residuo_pp −0,00679 pp, e 0,936.",
+      "gancho": "split",
+      "etiquetas": [
+        "split",
+        "espejismo",
+        "accion-corporativa",
+        "jp"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "6861 (KEYENCE, JPY): w0=0.11, w1=0.10, dw=-0.01 pp. r_usd=-0.085050 (ajustado), r_usd_sin_ajustar=-0.817010. split=5, split_eventos 2026-11-16→2026-11-19 factor 5. precio_usd0=508.411, precio_usd1=93.034. explicado_pp=-0.003208, residuo_pp=-0.006792, e=0.9364, veredicto=accion_corporativa."
+        }
+      ],
+      "huella": "keyence-split-5x-espejismo-precio-ajustado",
+      "hallazgo": "La caída aparente del precio es un efecto mecánico del split; el cambio real de peso es mínimo y casi todo lo explica el retorno ajustado, no una decisión del índice.",
+      "entidades": [
+        "6861",
+        "KEYENCE"
+      ],
+      "hechos": [],
+      "id": "c-0001-el-espejismo-de-keyence-un-split-de-5-hace-que-e",
+      "n": 1,
+      "registrado": "2026-11-30T21:36:15Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "SanDisk no perdió el 94,6%: perdió el 56,8% y el resto es un split de 8×",
+      "resumen": "Entre el 9-oct y el 27-nov, SanDisk (SNDK) pasa de 0,25% a 0,12% de la cartera. El CSV crudo dice que el precio cayó un 94,6%; ajustado por el split de 8× que se ejecutó entre el 19 y el 27 de noviembre, la caída real es del 56,8%. El cambio de peso (−0,13 pp) se explica casi entero por el precio (−0,135 pp); el residuo, +0,0055 pp, está por debajo del umbral de señal.",
+      "gancho": "split",
+      "etiquetas": [
+        "split",
+        "espejismo",
+        "accion-corporativa",
+        "us"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "SNDK: w0=0.25, w1=0.12, dw=-0.13 pp, r_usd (ajustado)=-0.5683, r_usd_sin_ajustar=-0.9460, split=8, explicado_pp=-0.1355, residuo_pp=+0.0055, e=1.0479, senal=null."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "SNDK split_eventos: factor=8, desde=2026-11-19, hasta=2026-11-27, cantidad0=16935, cantidad1=135480, precio0=755.16, precio1=85.36. precio_usd0=1581.82, precio_usd1=85.36, cantidad0=13365, cantidad1=135480."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "Cortes: a=2026-10-09 (iShares MSCI World ETF, URTH), b=2026-11-27 (URTH). KPIs: umbral_senal_pp=0.02."
+        }
+      ],
+      "huella": "sandisk-split-8x-el-csv-dice-95-y-era-57",
+      "hallazgo": "El −94,6% es un espejismo del CSV sin ajustar: las acciones se multiplicaron por 8 y el precio se dividió por 8. La caída real fue del −56,8%, que ya es mucha, pero no un desplome total.",
+      "entidades": [
+        "SNDK"
+      ],
+      "hechos": [],
+      "id": "c-0002-sandisk-no-perdio-el-94-6-perdio-el-56-8-y-el-re",
+      "n": 2,
+      "registrado": "2026-11-30T21:58:52Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "KMB duplica su peso y no fue una compra: fue el canje de la fusión Kenvue",
+      "resumen": "Entre el 9-oct y el 27-nov, Kimberly-Clark (KMB) pasa de 0,04% a 0,08% de la cartera. El precio solo sube un 11,8% (de 97,59 a 109,11 USD) y explica apenas 0,0075 de los 0,04 puntos ganados; el residuo, +0,0325 pp, es el único residuo por encima del umbral de señal (0,02 pp) de todo el corte. La otra cara: Kenvue (KVUE) sale de la cartera (baja, peso 0,04%). Ambos movimientos nacen del mismo hecho: el cierre de la fusión Kenvue/Kimberly-Clark el 2 de noviembre de 2026, con canje de 0,14625 acciones de KMB por cada acción de KVUE.",
+      "gancho": "contrapartida",
+      "etiquetas": [
+        "residuo",
+        "contrapartida",
+        "accion-corporativa",
+        "fusion",
+        "us"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico",
+        "inferido"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KMB: w0=0.04, w1=0.08, dw=+0.04 pp, r_usd=+0.1180, explicado_pp=+0.00745, residuo_pp=+0.03255, e=1.6859, senal=0.03255, umbral_efectivo_pp=0.02, veredicto=residuo, precio_usd0=97.59, precio_usd1=109.11, cantidad0=29966, cantidad1=69757."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KVUE aparece en bajas: peso=0.04%, ticker KVUE, nombre KENVUE, sector Consumer Staples."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-11-02-cierre-kenvue-kmb: accion_corporativa, fecha_efecto=2026-11-02, canje 0,14625 acciones de KMB + 3,50 USD en efectivo por acción de KVUE. Afectados: KVUE (solo en corte inicial, w0=0.04) y KMB (w0=0.04, w1=0.08, dw=+0.04, residuo=+0.0325)."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2025-11-02-acuerdo-kenvue-kmb: acuerdo_corporativo, fecha_anuncio=2025-11-02, cada acción de Kenvue se canjea por 0,14625 acciones de Kimberly-Clark más 3,50 USD en efectivo."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KPIs: n_residuos_senal=1, residuo_max_pp=0.0325, umbral_senal_pp=0.02. Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH)."
+        }
+      ],
+      "huella": "kmb-duplica-peso-por-canje-kenvue-no-compra",
+      "hallazgo": "KMB no se revalorizó un 68,6% (que es lo que implicaría e=1,686): el peso se duplicó porque el fondo recibió acciones de KMB a cambio de sus acciones de KVUE. El residuo no es una compra discrecional, es la contrapartida del canje.",
+      "entidades": [
+        "KMB",
+        "KVUE"
+      ],
+      "hechos": [
+        "h-2025-11-02-acuerdo-kenvue-kmb",
+        "h-2026-11-02-cierre-kenvue-kmb"
+      ],
+      "id": "c-0003-kmb-duplica-su-peso-y-no-fue-una-compra-fue-el-c",
+      "n": 3,
+      "registrado": "2026-11-30T22:03:33Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "Naturgy se duplica en la cartera sin moverse en bolsa: un peso de juguete",
+      "resumen": "Entre el 9-oct y el 27-nov, Naturgy (NTGY, España) pasa de 0,01% a 0,02% de la cartera del iShares MSCI World ETF (URTH), pero su precio en USD apenas se mueve (−0,05%: de 33,25 a 33,23 USD). El precio explica solo +0,0006 de los +0,01 puntos porcentuales ganados; el residuo, +0,0094 pp, está por debajo del umbral de señal (0,02 pp). El e es 1,886, que parece enorme, pero sobre un peso de 0,01% es aritmética de redondeo, no una compra.",
+      "gancho": "redondeo",
+      "etiquetas": [
+        "redondeo",
+        "peso-de-juguete",
+        "es",
+        "cocina"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "NTGY: w0=0.01, w1=0.02, dw=+0.01 pp, r_usd=-0.0005, explicado_pp=+0.000605, residuo_pp=+0.009395, e=1.8859, senal=null, veredicto=precio, umbral_efectivo_pp=0.02, precio_usd0=33.25, precio_usd1=33.23, cantidad0=37142, cantidad1=47373."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KPIs: umbral_senal_pp=0.02, umbral_redondeo_pp=0.02, residuo_p99_pp=0.0104. Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH)."
+        }
+      ],
+      "huella": "naturgy-peso-de-juguete-redondeo-0-01-a-0-02",
+      "hallazgo": "Con pesos publicados a dos decimales, un salto de 0,01% a 0,02% puede ser solo que el peso real pasó de ~0,014% a ~0,016% y el redondeo lo magnificó. El residuo no alcanza el umbral de señal; no hay hecho que contar.",
+      "entidades": [
+        "NTGY"
+      ],
+      "hechos": [],
+      "id": "c-0004-naturgy-se-duplica-en-la-cartera-sin-moverse-en",
+      "n": 4,
+      "registrado": "2026-11-30T22:06:34Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "Delivery Hero no salió ni entró: cambió de línea y el CSV lo cuenta como alta y baja",
+      "resumen": "Entre el 9-oct y el 27-nov, Delivery Hero desaparece del fondo como DHER y aparece como DHE1, ambos con peso 0,01% y cambio de peso 0,00 pp. El precio apenas se mueve (−1,2%: de 40,98 a 40,48 USD). No es una empresa nueva ni una salida: es el mismo valor con otro ticker e ISIN, porque FTSE Russell sustituyó la línea antigua (DE000A2E4K43) por la línea tendida (DE000A41YH12) al abrir el mercado del 23 de noviembre de 2026, tras la OPA de Uber.",
+      "gancho": "cambio-de-linea",
+      "etiquetas": [
+        "cambio-de-linea",
+        "espejismo",
+        "opa",
+        "de"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico",
+        "inferido"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "Renombrado: nombre=DELIVERY HERO V, ticker0=DHER, ticker1=DHE1, divisa=EUR, w0=0.01, w1=0.01, dw=0.0, precio_usd0=40.9774, precio_usd1=40.4761, motivo='mismo nombre y divisa; cambia el ticker o la linea'."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-11-23-linea-delivery-hero: cambio_de_linea, fecha_anuncio=2026-11-18, fecha_efecto=2026-11-23. FTSE Russell sustituye la linea antigua (ISIN DE000A2E4K43) por la linea tendida (ISIN DE000A41YH12) al abrir el mercado del 23 de noviembre, con nuevo nombre y codigo DHE1."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-05-23-oferta-uber-delivery-hero: opa, fecha_anuncio=2026-05-23, fecha_efecto=null. Uber lanza OPA voluntaria sobre Delivery Hero; periodo de aceptacion adicional termina el 24 de noviembre; Uber declara el 27 de noviembre unos 87,13% del capital. Cierre pendiente de autorizaciones, esperado para la segunda mitad de 2027."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH). KPIs: n_renombrados=1."
+        }
+      ],
+      "huella": "delivery-hero-cambio-de-linea-dher-a-dhe1-no-alta-ni-baja",
+      "hallazgo": "Sin emparejar nombres, esto aparece como una baja y un alta simultáneas y se inventan dos hechos. El visor lo marca como 'mismo nombre y divisa; cambia el ticker o la línea'. El peso no cambia porque la posición económica es la misma.",
+      "entidades": [
+        "DHER",
+        "DHE1"
+      ],
+      "hechos": [
+        "h-2026-05-23-oferta-uber-delivery-hero",
+        "h-2026-11-23-linea-delivery-hero"
+      ],
+      "id": "c-0005-delivery-hero-no-salio-ni-entro-cambio-de-linea",
+      "n": 5,
+      "registrado": "2026-11-30T22:09:55Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "Nvidia pierde 1,76 puntos de peso y no es una decisión de nadie",
+      "resumen": "Entre el 9-oct y el 27-nov, Nvidia (NVDA) pasa de 5,75% a 3,99% de la cartera del iShares MSCI World ETF (URTH): la mayor caída de peso del corte (−1,76 pp). El precio en USD cae un 34,4% (de 229,28 a 150,49 USD) y explica −1,745 de los −1,76 puntos. El residuo, −0,015 pp, está por debajo del umbral de señal (0,02 pp). Es la mayor caída de peso del periodo y nadie decidió vender Nvidia: fue el precio.",
+      "gancho": "precio",
+      "etiquetas": [
+        "precio",
+        "peso",
+        "falsa-causa",
+        "us"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "NVDA: w0=5.75, w1=3.99, dw=-1.76 pp, r_usd=-0.3436, explicado_pp=-1.7454, residuo_pp=-0.0146, e=0.9964, senal=null, veredicto=precio, precio_usd0=229.28, precio_usd1=150.49, cantidad0=2078050, cantidad1=2627864, umbral_efectivo_pp=0.02875."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "NVDA es el valor con mayor |dw| del corte (−1,76 pp). KPIs: cuota_explicada=0.9584, residuo_p99_pp=0.0104. Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH)."
+        }
+      ],
+      "huella": "nvda-precio-explica-caida-peso-1-76-pp",
+      "hallazgo": "El 99,2% de la caída de peso la explica el precio (e=0,996). El fondo incluso aumentó sus acciones de Nvidia (de 2.078.050 a 2.627.864, +26,5%), pero el precio cayó tanto que el peso bajó igualmente. No hay decisión del índice que contar.",
+      "entidades": [
+        "NVDA"
+      ],
+      "hechos": [],
+      "id": "c-0006-nvidia-pierde-1-76-puntos-de-peso-y-no-es-una-de",
+      "n": 6,
+      "registrado": "2026-11-30T22:12:23Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "MSCI anuncia la exclusión de MSTR el 11-nov, pero el corte del 27-nov todavía lo muestra en cartera",
+      "resumen": "Entre el 9-oct y el 27-nov, Strategy (MSTR) pasa de 0,04% a 0,03% de la cartera del iShares MSCI World ETF (URTH). El precio cae un 47,1% (de 154,34 a 81,62 USD) y explica −0,0176 de los −0,01 puntos porcentuales; el residuo, +0,0076 pp, está por debajo del umbral de señal (0,02 pp). MSCI anunció el 11 de noviembre que MSTR sale en la revisión trimestral (regla de empresas no operativas, aprobada el 15 de octubre), con efecto al cierre del 30 de noviembre. El corte del 27 de noviembre es pre-rebalance: MSTR sigue en cartera.",
+      "gancho": "implementacion",
+      "etiquetas": [
+        "implementacion",
+        "metodologia",
+        "revision-indice",
+        "timing",
+        "us"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico",
+        "inferido"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "MSTR: w0=0.04, w1=0.03, dw=-0.01 pp, r_usd=-0.4712, explicado_pp=-0.01755, residuo_pp=+0.00755, e=1.3366, senal=null, veredicto=precio, precio_usd0=154.34, precio_usd1=81.62, cantidad0=23671, cantidad1=30318."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-10-15-regla-no-operativas: metodologia, fecha_anuncio=2026-10-15, fecha_efecto=2026-11-30. MSCI aprueba la regla de no operativas y la aplica en la revision de noviembre, efectiva al cierre del 30 de noviembre. tickers=[MSTR]."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-11-11-revision-noviembre: revision_indice, fecha_anuncio=2026-11-11, fecha_efecto=2026-11-30. Revision trimestral de noviembre de 2026: 2 altas y 42 bajas en el MSCI World, entre ellas Strategy (MSTR) por la nueva regla de no operativas. tickers=[MRNA, ATZ, MSTR, 7201]."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-11-30-implementacion: implementacion, fecha_anuncio=2026-11-11, fecha_efecto=2026-11-30. Los cambios se aplican al cierre del 30 de noviembre; un corte publicado antes de esa fecha sigue mostrando la composicion anterior (pre-rebalance)."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-08-03-consulta-no-operativas: consulta_metodologia, fecha_anuncio=2026-08-03, fecha_efecto=null. MSCI abre consulta sobre la elegibilidad de las sociedades no operativas (fondo de inversion, BDC o emisor corporativo con perfil equivalente)."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "Hecho en JSON: estado_periodo='efecto posterior al ultimo corte'. Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH). KPIs: n_residuos_senal=1 (KMB)."
+        }
+      ],
+      "huella": "mstr-anuncio-exclusion-11nov-vs-implementacion-30nov-pre-rebalance",
+      "hallazgo": "El anuncio (11-nov) no es la implementación (30-nov). A 27-nov MSTR sigue en el índice con 0,03%; su caída de peso es solo el precio descontando la salida, no la exclusión en sí. La baja efectiva (peso → 0) aparecerá en el corte posterior al 30 de noviembre.",
+      "entidades": [
+        "MSTR"
+      ],
+      "hechos": [
+        "h-2026-08-03-consulta-no-operativas",
+        "h-2026-10-15-regla-no-operativas",
+        "h-2026-11-11-revision-noviembre",
+        "h-2026-11-30-implementacion"
+      ],
+      "id": "c-0007-msci-anuncia-la-exclusion-de-mstr-el-11-nov-pero",
+      "n": 7,
+      "registrado": "2026-11-30T22:14:10Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "Fox triplica su peso en la cartera y el residuo se queda a 0,0012 pp de ser una señal",
+      "resumen": "Entre el 9-oct y el 27-nov, Fox (FOXA) pasa de 0,01% a 0,03% de la cartera del iShares MSCI World ETF (URTH). El precio sube un 5,1% (de 62,41 a 65,62 USD) y explica solo +0,0012 de los +0,02 puntos porcentuales ganados; el residuo, +0,0188 pp, está por debajo del umbral de señal (0,02 pp) pero a solo 0,0012 pp de él. El e es 2,689. Con pesos publicados a dos decimales, no se puede saber si es redondeo o una microcompra real.",
+      "gancho": "redondeo",
+      "etiquetas": [
+        "redondeo",
+        "peso-de-juguete",
+        "limite",
+        "us"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "FOXA: w0=0.01, w1=0.03, dw=+0.02 pp, r_usd=+0.0514, explicado_pp=+0.00116, residuo_pp=+0.01884, e=2.6890, senal=null, veredicto=precio, umbral_efectivo_pp=0.02, precio_usd0=62.41, precio_usd1=65.62, cantidad0=18086, cantidad1=37900."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KPIs: umbral_senal_pp=0.02, umbral_redondeo_pp=0.02, residuo_p99_pp=0.0104, residuo_max_pp=0.0325 (KMB). Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH)."
+        }
+      ],
+      "huella": "foxa-peso-de-juguete-redondeo-0-01-a-0-03-e-2-689",
+      "hallazgo": "El residuo (0,0188 pp) es el más cercano al umbral de señal (0,02 pp) de todos los pesos de juguete: si el peso real hubiera sido un 6% mayor, el residuo habría cruzado el umbral y se habría marcado como señal. La diferencia entre 'ruido' y 'señal' está dentro del redondeo de dos decimales.",
+      "entidades": [
+        "FOXA"
+      ],
+      "hechos": [],
+      "id": "c-0008-fox-triplica-su-peso-en-la-cartera-y-el-residuo",
+      "n": 8,
+      "registrado": "2026-11-30T22:15:15Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "El método explica el 95,8% del cambio de peso y el único residuo con señal es el canje de Kenvue",
+      "resumen": "En el corte del 9-oct al 27-nov, el modelo explica el 95,8% del cambio de peso del iShares MSCI World ETF (URTH) (15,02 pp de 15,62 pp en valor absoluto). El control de cierre es ~0 pp (la aritmética cuadra). De 1.193 valores comunes, solo 1 tiene un residuo por encima del umbral de señal (0,02 pp): KMB (+0,0325 pp), que es la contrapartida del canje de la fusión Kenvue/Kimberly-Clark. Los otros 1.192 residuos están por debajo del umbral.",
+      "gancho": "control",
+      "etiquetas": [
+        "control",
+        "cocina",
+        "metodo",
+        "honestidad",
+        "us"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KPIs: cuota_explicada=0.9584, cuota_explicada_total=0.7946, control_cierre_pp=-0.0, suma_residuo_pp=0.16, abs_explicado_pp=15.0229, abs_residuo_pp=3.8838, residuo_p99_pp=0.0104, residuo_max_pp=0.0325, n_residuos_senal=1, n_comunes=1193, n_solo_a=13, n_solo_b=13, n_splits=2, n_acciones_corporativas=2, n_renombrados=1, peso_a=99.69, peso_b=99.84."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KMB es el único valor con senal != null (senal=0.03254642212134572). veredicto=residuo, residuo_pp=+0.03255, umbral_efectivo_pp=0.02. Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH)."
+        },
+        {
+          "tipo": "hecho",
+          "ref": "hechos/2026-11.yaml",
+          "detalle": "h-2026-11-02-cierre-kenvue-kmb: accion_corporativa, fecha_efecto=2026-11-02. Kenvue deja de cotizar y KMB emite 0,14625 acciones por acción de KVUE. Afectados: KVUE (solo en corte inicial) y KMB (w0=0.04, w1=0.08, dw=+0.04, residuo=+0.0325)."
+        }
+      ],
+      "huella": "control-cierre-cero-cuota-explicada-95-8-unico-residuo-senal-kmb",
+      "hallazgo": "El método es honesto: lo que no explica, lo marca. El único residuo con señal no es una compra discrecional, es un hecho documentado (el canje). El resto de los cambios de peso son precio, splits (2), canje (1) y redondeo (pesos de juguete).",
+      "entidades": [
+        "KMB"
+      ],
+      "hechos": [
+        "h-2026-11-02-cierre-kenvue-kmb"
+      ],
+      "id": "c-0009-el-metodo-explica-el-95-8-del-cambio-de-peso-y-e",
+      "n": 9,
+      "registrado": "2026-11-30T22:18:14Z"
+    },
+    {
+      "tipo": "caso",
+      "titulo": "Anthropic y Brookfield aparecen en la cartera y nadie documentó por qué",
+      "resumen": "Entre el 9-oct y el 27-nov, dos valores nuevos aparecen en el iShares MSCI World ETF (URTH): Anthropic Class A (ANT, EE. UU., 0,02%) y Brookfield Infrastructure Partners (BIP, Canadá, 0,02%). Ninguno de los dos estaba en el corte del 9 de octubre. No hay ningún hecho documentado en el registro que explique su alta. El visor los marca como 'sin_causa' y pregunta '¿de dónde sale?'.",
+      "gancho": "sin-causa",
+      "etiquetas": [
+        "sin-causa",
+        "alta",
+        "misterio",
+        "us",
+        "ca"
+      ],
+      "etiquetas_honestidad": [
+        "observado"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "Altas: ANT (clave ANT|USD, nombre ANTHROPIC CLASS A, sector Information Technology, pais United States, divisa USD, peso 0.02) y BIP (clave BIP|CAD, nombre BROOKFIELD INFRASTRUCTURE PARTNERS, sector Utilities, pais Canada, divisa CAD, peso 0.02)."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KPIs: n_solo_b=13 (13 valores solo en el corte B). ANT y BIP no aparecen en empresas (n_comunes=1193); son altas, no comunes. Cortes: a=2026-10-09 (URTH), b=2026-11-27 (URTH)."
+        },
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "Renombrados: solo DHER->DHE1 (DELIVERY HERO V). Ni ANT ni BIP coinciden con ninguna baja por nombre y divisa. Bajas: 13 valores (4091, 5201, 5706, 83, 8951, 9042, ALO, CLAR, F34, IVN, KVUE, REC, TIGO), ninguno es Anthropic ni Brookfield Infrastructure."
+        }
+      ],
+      "huella": "altas-sin-causa-ant-bip-de-donde-salen",
+      "hallazgo": "Son altas reales (están en el corte del 27-nov con peso 0,02% cada uno) pero sin causa documentada. No son renombrados (no coinciden con ninguna baja por nombre y divisa) ni salidas de fusión (no hay hecho que las vincule). El visor es honesto: las marca como 'sin_causa' en lugar de inventar una explicación.",
+      "entidades": [
+        "ANT",
+        "BIP"
+      ],
+      "hechos": [],
+      "id": "c-0010-anthropic-y-brookfield-aparecen-en-la-cartera-y",
+      "n": 10,
+      "registrado": "2026-11-30T22:21:07Z"
+    }
+  ],
+  "conjuntos": [
+    {
+      "tipo": "conjunto",
+      "titulo": "Dos crashes que en realidad eran splits",
+      "resumen": "SanDisk y Keyence parecen desplomarse en el CSV crudo (−94,6% y −81,7%), pero los dos se parten: ×8 y ×5. El precio se divide porque hay más acciones, no porque el mercado los castigue. En Keyence la caída real es del −8,5% (apenas se mueve); en SanDisk sigue siendo del −56,8% (caída real, pero no un desplome total).",
+      "gancho": "split",
+      "etiquetas": [
+        "split",
+        "espejismo",
+        "accion-corporativa"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "inferido"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "6861 (KEYENCE): split=5, r_usd (ajustado)=-0.0851, r_usd_sin_ajustar=-0.8170, w0=0.11, w1=0.10, dw=-0.01 pp, e=0.9364. SNDK: split=8, r_usd (ajustado)=-0.5683, r_usd_sin_ajustar=-0.9460, w0=0.25, w1=0.12, dw=-0.13 pp, e=1.0479."
+        }
+      ],
+      "huella": "sandisk-y-keyence-los-dos-se-parten",
+      "hilo": "Los dos son espejismos de continuidad: el número de acciones se multiplica y el precio se divide, así que el retorno bruto del CSV deja de contar la historia del peso. La diferencia entre ellos es el giro: Keyence apenas se mueve en el ajustado (−8,5%), mientras que SanDisk sí cae de verdad (−56,8%). El split no siempre esconde una acción plana; a veces esconde una caída real que el CSV exagera.",
+      "miembros": [
+        "c-0001-el-espejismo-de-keyence-un-split-de-5-hace-que-e",
+        "c-0002-sandisk-no-perdio-el-94-6-perdio-el-56-8-y-el-re"
+      ],
+      "entidades": [
+        "6861",
+        "KEYENCE",
+        "SNDK"
+      ],
+      "hechos": [],
+      "id": "j-0001-dos-crashes-que-en-realidad-eran-splits",
+      "n": 1,
+      "registrado": "2026-11-30T21:59:04Z"
+    },
+    {
+      "tipo": "conjunto",
+      "titulo": "Pesos de juguete: cuando 0,01% se duplica y no se puede saber si es real",
+      "resumen": "Naturgy (NTGY) y Fox (FOXA) tienen pesos de 0,01% que se duplican o triplican en el corte (0,01→0,02 y 0,01→0,03), pero sus residuos (+0,0094 y +0,0188 pp) están por debajo del umbral de señal (0,02 pp). Con pesos publicados a dos decimales, el salto puede ser redondeo, no una compra. Fox es el caso límite: su residuo queda a 0,0012 pp del umbral.",
+      "gancho": "redondeo",
+      "etiquetas": [
+        "redondeo",
+        "peso-de-juguete",
+        "cocina",
+        "limite"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico",
+        "inferido"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "NTGY: w0=0.01, w1=0.02, dw=+0.01, r_usd=-0.0005, residuo_pp=+0.0094, e=1.886, senal=null. FOXA: w0=0.01, w1=0.03, dw=+0.02, r_usd=+0.0514, residuo_pp=+0.0188, e=2.689, senal=null. Umbral de señal=0.02, umbral de redondeo=0.02."
+        }
+      ],
+      "huella": "pesos-de-juguete-redondeo-no-se-distingue-senal",
+      "hilo": "Los dos son casos en los que el peso publicado a dos decimales convierte cambios microscópicos en saltos aparentes: el número de acciones sube un 27-110%, pero el precio apenas se mueve, así que el residuo no alcanza el umbral de señal. El mecanismo común es la resolución limitada del método sobre pesos de juguete: no puede distinguir redondeo de microcompra cuando el peso es de 0,01%. Fox añade el matiz del límite: su residuo (0,0188 pp) está a 0,0012 pp de ser señal, así que la frontera entre 'ruido' y 'señal' cae dentro del redondeo.",
+      "miembros": [
+        "c-0004-naturgy-se-duplica-en-la-cartera-sin-moverse-en",
+        "c-0008-fox-triplica-su-peso-en-la-cartera-y-el-residuo"
+      ],
+      "entidades": [
+        "NTGY",
+        "FOXA"
+      ],
+      "hechos": [],
+      "id": "j-0002-pesos-de-juguete-cuando-0-01-se-duplica-y-no-se",
+      "n": 2,
+      "registrado": "2026-11-30T22:15:29Z"
+    },
+    {
+      "tipo": "conjunto",
+      "titulo": "El único residuo con señal tiene nombre y apellido: el canje de Kenvue",
+      "resumen": "El control del método (cierre ~0 pp, 95,8% del cambio de peso explicado por precio) muestra que, de 1.193 valores, solo uno tiene un residuo por encima del umbral de señal: KMB (+0,0325 pp). Ese residuo no es una compra discrecional del fondo: es la contrapartida del canje de la fusión Kenvue/Kimberly-Clark (0,14625 acciones de KMB por acción de KVUE). El método es honesto: lo que no explica, lo marca.",
+      "gancho": "control",
+      "etiquetas": [
+        "control",
+        "cocina",
+        "metodo",
+        "honestidad",
+        "contrapartida"
+      ],
+      "etiquetas_honestidad": [
+        "observado",
+        "mecanico",
+        "inferido"
+      ],
+      "evidencia": [
+        {
+          "tipo": "dato",
+          "ref": "datos/atribucion/2026-10-09__2026-11-27.json",
+          "detalle": "KMB: residuo_pp=+0.03255, senal=0.03255, umbral=0.02. KPIs: control_cierre_pp=-0.0, cuota_explicada=0.9584, n_residuos_senal=1. Hecho: h-2026-11-02-cierre-kenvue-kmb (canje 0.14625 KMB por KVUE)."
+        }
+      ],
+      "huella": "control-y-kmb-el-unico-residuo-con-senal-es-el-canje",
+      "hilo": "El mecanismo compartido es la honestidad del método: el control de cierre (~0 pp) y la cuota explicada (95,8%) validan que el modelo cuadra; el único residuo que supera el umbral (KMB, +0,0325 pp) no es un misterio sin resolver, es un hecho documentado (el canje de la fusión Kenvue). Es decir, el método no solo explica el 95,8%: el 4,2% restante está casi todo por debajo del umbral, y lo único que supera el umbral tiene nombre, fecha y fuente. El control y el caso de KMB se sostienen mutuamente: si el control no cuadrara, el residuo de KMB sería sospechoso; como cuadra, el residuo de KMB es un hecho, no un error.",
+      "miembros": [
+        "c-0003-kmb-duplica-su-peso-y-no-fue-una-compra-fue-el-c",
+        "c-0009-el-metodo-explica-el-95-8-del-cambio-de-peso-y-e"
+      ],
+      "entidades": [
+        "KMB",
+        "KVUE"
+      ],
+      "hechos": [
+        "h-2025-11-02-acuerdo-kenvue-kmb",
+        "h-2026-11-02-cierre-kenvue-kmb"
+      ],
+      "id": "j-0003-el-unico-residuo-con-senal-tiene-nombre-y-apelli",
+      "n": 3,
+      "registrado": "2026-11-30T22:18:28Z"
+    }
+  ]
+}

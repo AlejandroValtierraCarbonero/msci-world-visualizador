@@ -1,0 +1,187 @@
+# Registro de hechos · revision de noviembre de 2026
+#
+# Cada nodo es un hecho fechado con fuente. 'causa_padre' lo enlaza con el hecho
+# que lo provoca: eso es lo que convierte la lista en una cadena.
+#
+# Reglas:
+#   - Solo hechos verificables. Si no hay fuente, no se escribe.
+#   - 'fecha_anuncio' es cuando se supo; 'fecha_efecto' cuando cambia la cartera.
+#     No son la misma fecha y confundirlas rompe cualquier atribucion.
+#   - 'confianza': alta (fuente primaria) | media (fuente secundaria) | baja (indicio).
+#   - 'magnitud_pp' se deja en null: la calcula scripts/atribucion.py con las anclas.
+#   - 'tickers' solo se rellena cuando el valor esta identificado sin ambiguedad.
+
+- id: h-2026-08-03-consulta-no-operativas
+  fecha_anuncio: 2026-08-03
+  fecha_efecto: null
+  tipo: consulta_metodologia
+  sujeto: MSCI Global Investable Market Indexes
+  titulo: MSCI abre consulta sobre la elegibilidad de las sociedades no operativas
+  detalle: >-
+    MSCI propone excluir del universo a las sociedades cuya estructura de activos
+    no demuestra actividad operativa suficiente (fondo de inversion, BDC o emisor
+    corporativo con perfil equivalente). El filtro combina una pantalla de activos
+    operativos y cinco ratios financieros; se considera inelegible quien incumple
+    cuatro de los cinco.
+  mecanismo: >-
+    Si se aprueba, ciertos emisores dejan de ser elegibles y su salida se ejecuta
+    en la revision trimestral siguiente. No hay efecto en cartera hasta entonces.
+  magnitud_pp: null
+  tickers: []
+  evidencia: https://www.msci.com/downloads/documents/indexes/consultations/equity/Consultation%20on%20Eligibility%20of%20Non-Operating%20Companies%20for%20the%20%20MSCI%20Global%20Investable%20Market%20Indexes.pdf
+  confianza: alta
+  causa_padre: null
+
+- id: h-2026-10-15-regla-no-operativas
+  fecha_anuncio: 2026-10-15
+  fecha_efecto: 2026-11-30
+  tipo: metodologia
+  sujeto: MSCI Global Investable Market Indexes
+  titulo: MSCI aprueba la regla y fija su aplicacion en la revision de noviembre
+  detalle: >-
+    Resultado de la consulta. MSCI implementa la propuesta con modificaciones
+    menores y la aplica en la revision de noviembre de 2026, efectiva al cierre
+    del 30 de noviembre. La lista final de afectados se publica el 11 de noviembre.
+    Se descontinúan las medidas interinas de octubre de 2025 sobre congelacion de
+    numero de acciones y factores de inclusion.
+    Anuncio publicado el 15-oct-2026 a las 20:48 GMT.
+  mecanismo: >-
+    La regla no saca a nadie por si sola: convierte a ciertos emisores en
+    inelegibles y traslada la baja efectiva a la revision de noviembre.
+  magnitud_pp: null
+  tickers: [MSTR]
+  evidencia: https://app2.msci.com/webapp/index_ann/DocGet?lang=en&pub_key=aq0wbkjxPgo%3D
+  confianza: alta
+  causa_padre: h-2026-08-03-consulta-no-operativas
+
+- id: h-2026-11-11-revision-noviembre
+  fecha_anuncio: 2026-11-11
+  fecha_efecto: 2026-11-30
+  tipo: revision_indice
+  sujeto: MSCI World
+  titulo: Revision trimestral de noviembre de 2026 · 2 altas y 42 bajas en el MSCI World
+  detalle: >-
+    Anuncio a las 23:00 CET, sobre datos de precios del 20 de octubre. Altas
+    medidas por capitalizacion total: Moderna (EE. UU.) y Aritzia (Canada).
+    42 bajas en el MSCI World, 24 de ellas en EE. UU., entre ellas Strategy
+    (MSTR) por la nueva regla de no operativas. Los cambios se implementan al
+    cierre del 30 de noviembre; la composicion nueva rige desde el 1 de diciembre.
+  mecanismo: >-
+    Anuncio -> el mercado descuenta desde el 11-nov -> al cierre del 30-nov los
+    fondos replicantes venden las bajas y compran las altas -> el peso de cada
+    baja pasa a 0 y el de cada alta pasa a su peso inicial.
+  magnitud_pp: null
+  tickers: [MRNA, ATZ, MSTR, 7201]
+  revision_ref: "2026-11"
+  evidencia: https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf
+  confianza: alta
+  causa_padre: h-2026-10-15-regla-no-operativas
+
+- id: h-2026-11-30-implementacion
+  fecha_anuncio: 2026-11-11
+  fecha_efecto: 2026-11-30
+  tipo: implementacion
+  sujeto: MSCI World
+  titulo: Implementacion efectiva al cierre del 30 de noviembre
+  detalle: >-
+    Los cambios anunciados el 11 de noviembre se aplican al cierre del 30 de
+    noviembre. Un corte de cartera publicado antes de esa fecha sigue mostrando
+    la composicion anterior: es pre-rebalance aunque su etiqueta diga 30-nov.
+  mecanismo: >-
+    Rebalanceo de los fondos replicantes. Es el unico momento en que el residuo
+    de las bajas debe saltar de ~0 a -w0 completo.
+  magnitud_pp: null
+  tickers: [MRNA, ATZ, MSTR]
+  evidencia: https://www.msci.com/eqb/gimi/stdindex/MSCI_Nov26_STPublicList.pdf
+  confianza: alta
+  causa_padre: h-2026-11-11-revision-noviembre
+
+# ---------------------------------------------------------------------------
+# Hechos corporativos del periodo. No son revisiones de indice: son acciones
+# de las empresas que cambian el numero de acciones o la linea cotizada, y por
+# tanto mueven el peso sin que el precio lo explique.
+# ---------------------------------------------------------------------------
+
+- id: h-2025-11-02-acuerdo-kenvue-kmb
+  fecha_anuncio: 2025-11-02
+  fecha_efecto: null
+  tipo: acuerdo_corporativo
+  sujeto: Kenvue / Kimberly-Clark
+  titulo: Kimberly-Clark acuerda comprar Kenvue
+  detalle: >-
+    Acuerdo de fusion: cada accion de Kenvue se canjea por 0,14625 acciones de
+    Kimberly-Clark mas 3,50 USD en efectivo. El cierre queda sujeto a las
+    autorizaciones de competencia.
+  mecanismo: >-
+    Mientras no cierre, Kenvue sigue cotizando y en cartera. Al cerrar, KVUE
+    deja de existir y el fondo recibe acciones de KMB y efectivo.
+  magnitud_pp: null
+  tickers: [KVUE, KMB]
+  evidencia: https://www.sec.gov/Archives/edgar/data/1944048/0000950157-26-001147.txt
+  confianza: alta
+  causa_padre: null
+
+- id: h-2026-11-02-cierre-kenvue-kmb
+  fecha_anuncio: 2026-11-02
+  fecha_efecto: 2026-11-02
+  tipo: accion_corporativa
+  sujeto: Kenvue / Kimberly-Clark
+  titulo: Cierra la fusion; Kenvue deja de cotizar y KMB emite acciones
+  detalle: >-
+    La fusion es efectiva el 2 de noviembre de 2026. Las acciones de Kenvue
+    dejan de cotizar al abrir el mercado ese dia y la baja de cotizacion se
+    hace efectiva el 12 de noviembre. Los fondos que tenian KVUE pasan a tener
+    KMB (0,14625 por accion) y efectivo (3,50 USD por accion).
+  mecanismo: >-
+    Explica dos cosas a la vez: la salida de KVUE de la cartera y el salto de
+    KMB por encima de lo que justifica su precio. El residuo de KMB no es una
+    compra discrecional del fondo: es la contrapartida del canje.
+  magnitud_pp: null
+  tickers: [KVUE, KMB]
+  evidencia: https://kimberlyclark.gcs-web.com/news-releases/news-release-details/kimberly-clark-completes-acquisition-kenvue-creating-preeminent
+  confianza: alta
+  causa_padre: h-2025-11-02-acuerdo-kenvue-kmb
+
+- id: h-2026-05-23-oferta-uber-delivery-hero
+  fecha_anuncio: 2026-05-23
+  fecha_efecto: null
+  tipo: opa
+  sujeto: Delivery Hero
+  titulo: Uber lanza una OPA voluntaria sobre Delivery Hero
+  detalle: >-
+    Oferta inicial de 33,00 EUR por accion, elevada a 41,50 EUR en el documento
+    de oferta publicado el 27 de agosto. El periodo de aceptacion adicional
+    termina el 24 de noviembre; Uber declara el 27 de noviembre unos 87,13 % del
+    capital. El cierre sigue pendiente de autorizaciones y se espera para la
+    segunda mitad de 2027.
+  mecanismo: >-
+    Una OPA en efectivo no cambia el precio de la accion tanto como el numero de
+    acciones en circulacion que aceptan. Los proveedores de indices sustituyen
+    la linea cotizada por la linea tendida, con ISIN nuevo.
+  magnitud_pp: null
+  tickers: [DHER, DHE1]
+  evidencia: https://investor.uber.com/news-events/news/press-release-details/2026/Uber-Secures-Approximately-87-of-Delivery-Hero-Shares-Following-End-of-Additional-Acceptance-Period/default.aspx
+  confianza: alta
+  causa_padre: null
+
+- id: h-2026-11-23-linea-delivery-hero
+  fecha_anuncio: 2026-11-18
+  fecha_efecto: 2026-11-23
+  tipo: cambio_de_linea
+  sujeto: Delivery Hero
+  titulo: La linea DHER se sustituye por DHE1 tras la OPA de Uber
+  detalle: >-
+    FTSE Russell sustituye la linea antigua (ISIN DE000A2E4K43) por la linea
+    tendida (ISIN DE000A41YH12) al abrir el mercado del 23 de noviembre, con
+    nuevo nombre y codigo DHE1. Es un cambio de instrumento, no una empresa
+    nueva: la posicion economica es la misma.
+  mecanismo: >-
+    Sin emparejar nombres, esto aparece como un alta y una baja simultaneas y
+    se inventan dos hechos. El visor lo marca como 'mismo nombre y divisa;
+    cambia el ticker'.
+  magnitud_pp: null
+  tickers: [DHER, DHE1]
+  evidencia: https://www.ad-hoc-news.de/boerse/news/corporate-news/delivery-hero-stock-ftse-russell-switches-line-after-uber-tender/70547329
+  confianza: alta
+  causa_padre: h-2026-05-23-oferta-uber-delivery-hero
+
