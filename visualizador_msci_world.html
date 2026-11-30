@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Visualizador MSCI World</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --ink: #182230;
+    --muted: #667085;
+    --line: #e4e8ef;
+    --accent: #2f6fed;
+    --shadow: 0 2px 10px rgba(16, 24, 40, .06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background: #10243e; color: #fff; padding: 22px 28px; }
+  header h1 { margin: 0 0 6px; font-size: 22px; }
+  header p { margin: 0 0 16px; color: #b9c9de; }
+  .file-btn { display: inline-block; background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .file-btn:hover { filter: brightness(1.08); }
+  #file { display: none; }
+  #status { margin-top: 12px; color: #cfe0ff; font-size: 13px; }
+  main { max-width: 1400px; margin: 0 auto; padding: 22px; }
+  #empty { background: var(--card); border: 1px dashed #b9c7da; border-radius: 12px; padding: 48px; text-align: center; color: var(--muted); }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+  .kpi .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .value { font-size: 26px; font-weight: 700; margin-top: 4px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); min-width: 0; }
+  .card h2 { margin: 0 0 4px; font-size: 16px; }
+  .card .desc { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+  .chart { width: 100%; height: 360px; }
+  #card-table { margin-top: 18px; }
+  .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .controls input, .controls select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font: inherit; }
+  .controls input { min-width: 260px; flex: 1; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+  th { position: sticky; top: 0; background: #f8fafc; cursor: pointer; user-select: none; }
+  th:hover { color: var(--accent); }
+  td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:hover { background: #f6f9ff; }
+  .pager { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); }
+  .pager button { padding: 6px 12px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+  .pager button:disabled { opacity: .45; cursor: default; }
+  .error { color: #b42318; background: #fef3f2; border: 1px solid #fecdca; padding: 10px 12px; border-radius: 8px; margin-top: 10px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .grid { grid-template-columns: 1fr; }
+    .chart { height: 320px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Visualizador · MSCI World</h1>
+  <p>Carga el CSV de posiciones para explorar pesos, concentración y categorías.</p>
+  <label class="file-btn" for="file">Cargar CSV</label>
+  <input id="file" type="file" accept=".csv,text/csv" />
+  <div id="status">Esperando archivo…</div>
+  <div id="error" class="error" hidden></div>
+</header>
+
+<main>
+  <div id="empty">Selecciona <strong>Cargar CSV</strong> para empezar. Ejemplo: <code>msci_world_holdings_2026-11-30.csv</code></div>
+
+  <div id="content" hidden>
+    <section class="kpis">
+      <div class="kpi"><div class="label">Empresas</div><div class="value" id="kpi-n">–</div></div>
+      <div class="kpi"><div class="label">Suma de pesos</div><div class="value" id="kpi-sum">–</div></div>
+      <div class="kpi"><div class="label">Peso Top 10</div><div class="value" id="kpi-top10">–</div></div>
+      <div class="kpi"><div class="label">Categorías</div><div class="value" id="kpi-cats">–</div></div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>1 · ¿Cuáles son las 20 empresas con mayor peso?</h2>
+        <p class="desc">Ranking descendente de las posiciones más grandes del índice.</p>
+        <div id="chart-top" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>2 · ¿Qué categorías concentran más peso?</h2>
+        <p class="desc">El área de cada bloque es la suma de pesos de esa categoría.</p>
+        <div id="chart-treemap" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>3 · ¿Cuánto peso acumulan las primeras 10, 50 y 100 empresas?</h2>
+        <p class="desc">Curva de Pareto: barras = peso individual, línea = peso acumulado.</p>
+        <div id="chart-pareto" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>4 · ¿Cómo se distribuyen los pesos de las empresas?</h2>
+        <p class="desc">Número de empresas en tramos de peso (escala logarítmica).</p>
+        <div id="chart-hist" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>5 · ¿Qué parte del índice son micro-posiciones?</h2>
+        <p class="desc">Peso total agrupado por tramos; (< 0,05 % son las más pequeñas).</p>
+        <div id="chart-donut" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>6 · ¿Cómo cae el peso al bajar en el ranking?</h2>
+        <p class="desc">Dispersión rango vs peso, ambos en escala logarítmica.</p>
+        <div id="chart-scatter" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="card" id="card-table">
+      <h2>Todas las empresas</h2>
+      <p class="desc">Busca, filtra y ordena las posiciones del CSV cargado.</p>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Buscar por empresa, ticker o categoría…" />
+        <select id="category"><option value="">Todas las categorías</option></select>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th data-key="rango">#</th>
+            <th data-key="empresa">Empresa</th>
+            <th data-key="ticker">Ticker</th>
+            <th data-key="categoria">Categoría</th>
+            <th data-key="peso" class="num">Peso %</th>
+            <th data-key="acumulado" class="num">Acumulado %</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="pager">
+        <button id="prev">Anterior</button>
+        <span id="page-info"></span>
+        <button id="next">Siguiente</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const state = {
+    rows: [],
+    charts: {},
+    fecha: "",
+    search: "",
+    category: "",
+    sortKey: "rango",
+    sortDir: 1,
+    page: 1,
+    pageSize: 50
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n, d) => Number(n).toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const short = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+
+  function parseNumber(raw) {
+    let s = String(raw == null ? "" : raw).trim().replace(/[\s'\u00a0]/g, "");
+    if (s.includes(",") && s.includes(".")) s = s.replace(/\./g, "").replace(",", ".");
+    else if (s.includes(",")) s = s.replace(",", ".");
+    const n = parseFloat(s);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function parseCSV(text) {
+    text = String(text).replace(/^\uFEFF/, "");
+    const first = text.split(/\r?\n/, 1)[0] || "";
+    const semi = (first.match(/;/g) || []).length;
+    const comma = (first.match(/,/g) || []).length;
+    const delim = semi >= comma ? ";" : ",";
+    const out = [];
+    let row = [], field = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else quoted = false;
+        } else field += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === delim) { row.push(field); field = ""; }
+      else if (ch === "\n") { row.push(field); out.push(row); row = []; field = ""; }
+      else if (ch !== "\r") field += ch;
+    }
+    if (field.length || row.length) { row.push(field); out.push(row); }
+    return out.filter((r) => r.some((c) => String(c).trim() !== ""));
+  }
+
+  function buildRows(matrix) {
+    if (matrix.length < 2) throw new Error("El CSV no tiene filas de datos.");
+    const headers = matrix[0].map(norm);
+    const find = (names) => {
+      for (const name of names) {
+        const i = headers.indexOf(norm(name));
+        if (i >= 0) return i;
+      }
+      return -1;
+    };
+    const iEmpresa = find(["empresa", "nombre", "name", "company"]);
+    const iTicker = find(["ticker", "simbolo", "symbol"]);
+    const iCategoria = find(["categoria", "category", "sector"]);
+    const iPeso = find(["peso_pct", "peso", "weight", "weight_pct"]);
+    const iFecha = find(["fecha_corte", "fecha", "date"]);
+    if (iEmpresa < 0 || iPeso < 0) throw new Error("No encuentro las columnas 'empresa' y 'peso_pct'.");
+
+    const rows = [];
+    for (let i = 1; i < matrix.length; i++) {
+      const r = matrix[i];
+      const empresa = String(r[iEmpresa] || "").trim();
+      const peso = parseNumber(r[iPeso]);
+      if (!empresa || !isFinite(peso) || peso <= 0) continue;
+      rows.push({
+        empresa,
+        ticker: iTicker >= 0 ? String(r[iTicker] || "").trim() : "",
+        categoria: iCategoria >= 0 && String(r[iCategoria] || "").trim() ? String(r[iCategoria]).trim() : "Sin categoría",
+        peso,
+        fecha: iFecha >= 0 ? String(r[iFecha] || "").trim() : ""
+      });
+    }
+    if (!rows.length) throw new Error("No se encontraron filas válidas con peso.");
+    rows.sort((a, b) => b.peso - a.peso || a.empresa.localeCompare(b.empresa, "es"));
+    let acc = 0;
+    rows.forEach((r, i) => { r.rango = i + 1; acc += r.peso; r.acumulado = acc; });
+    return rows;
+  }
+
+  function bins(defs, key) {
+    return defs.map((d) => {
+      const items = state.rows.filter((r) => r.peso >= (d.min || 0) && (d.max == null || r.peso < d.max));
+      return { name: d.name, count: items.length, value: key === "count" ? items.length : items.reduce((s, r) => s + r.peso, 0) };
+    });
+  }
+
+  function disposeCharts() {
+    Object.keys(state.charts).forEach((id) => { try { state.charts[id].dispose(); } catch (e) {} });
+    state.charts = {};
+  }
+
+  function chart(id, option) {
+    const el = $(id);
+    if (!window.echarts) { el.textContent = "ECharts no disponible: se necesita internet para cargar la librería."; return; }
+    const c = echarts.init(el);
+    c.setOption(option);
+    state.charts[id] = c;
+  }
+
+  function drawAll() {
+    disposeCharts();
+    const rows = state.rows;
+    const total = rows.length ? rows[rows.length - 1].acumulado : 0;
+    const top10 = rows.slice(0, 10).reduce((s, r) => s + r.peso, 0);
+
+    $("kpi-n").textContent = rows.length.toLocaleString("es-ES");
+    $("kpi-sum").textContent = fmt(total, 2) + " %";
+    $("kpi-top10").textContent = fmt(top10, 2) + " %";
+    $("kpi-cats").textContent = new Set(rows.map((r) => r.categoria)).size.toLocaleString("es-ES");
+    $("status").textContent = `Cargado · corte ${state.fecha || "desconocido"} · ${rows.length.toLocaleString("es-ES")} empresas · suma ${fmt(total, 2)} %`;
+
+    // 1. Top 20
+    const top20 = rows.slice(0, 20);
+    chart("chart-top", {
+      grid: { left: 12, right: 60, top: 12, bottom: 24, containLabel: true },
+      tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, formatter: (p) => `${esc(p[0].name)}<br/><b>${fmt(p[0].value, 2)} %</b>` },
+      xAxis: { type: "value", name: "Peso %", nameLocation: "middle", nameGap: 28, axisLabel: { formatter: (v) => v + "%" } },
+      yAxis: { type: "category", inverse: true, data: top20.map((r) => r.empresa), axisLabel: { formatter: (v) => short(v, 26) } },
+      series: [{ type: "bar", data: top20.map((r) => r.peso), itemStyle: { color: "#2f6fed", borderRadius: [0, 4, 4, 0] }, label: { show: true, position: "right", formatter: (p) => fmt(p.value, 2) + "%" } }]
+    });
+
+    // 2. Treemap por categoría
+    const cats = {};
+    rows.forEach((r) => { cats[r.categoria] = (cats[r.categoria] || 0) + r.peso; });
+    chart("chart-treemap", {
+      tooltip: { formatter: (p) => `${esc(p.name)}<br/><b>${fmt(p.value, 2)} %</b>` },
+      series: [{
+        type: "treemap",
+        roam: false,
+        nodeClick: false,
+        breadcrumb: { show: false },
+        data: Object.keys(cats).map((k) => ({ name: k, value: Number(cats[k].toFixed(4)) })),
+        label: { formatter: (p) => `${short(p.name, 18)}\n${fmt(p.value, 2)}%` },
+        itemStyle: { borderColor: "#fff", borderWidth: 2 }
+      }]
+    });
+
+    // 3. Pareto
+    const top100 = rows.slice(0, 100);
+    chart("chart-pareto", {
+      tooltip: { trigger: "axis", formatter: (ps) => {
+        const r = top100[ps[0].dataIndex];
+        return `#${r.rango} · ${esc(r.empresa)}<br/>Peso: <b>${fmt(r.peso, 2)} %</b><br/>Acumulado: <b>${fmt(r.acumulado, 2)} %</b>`;
+      } },
+      grid: { left: 12, right: 55, top: 30, bottom: 30, containLabel: true },
+      legend: { data: ["Peso", "Acumulado"], top: 0 },
+      xAxis: { type: "category", data: top100.map((r) => r.rango), name: "Puesto", nameLocation: "middle", nameGap: 24, axisLabel: { interval: 19 } },
+      yAxis: [
+        { type: "value", name: "Peso %", axisLabel: { formatter: (v) => v + "%" } },
+        { type: "value", name: "Acumulado %", max: 100, axisLabel: { formatter: (v) => v + "%" }, splitLine: { show: false } }
+      ],
+      series: [
+        { name: "Peso", type: "bar", data: top100.map((r) => r.peso), itemStyle: { color: "#9bb8f5" } },
+        { name: "Acumulado", type: "line", yAxisIndex: 1, data: top100.map((r) => r.acumulado), smooth: false, symbol: "none", lineStyle: { color: "#d94f4f", width: 2 }, areaStyle: { color: "#d94f4f", opacity: 0.07 },
+          markLine: { symbol: "none", label: { formatter: "{b}", position: "insideEndTop" }, data: [10, 50, 100].map((n) => ({ xAxis: String(n), name: "Top " + n })) } }
+      ]
+    });
+
+    // 4. Histograma
+    const histDefs = [
+      { name: "≥ 5 %", min: 5 }, { name: "2–5 %", min: 2, max: 5 }, { name: "1–2 %", min: 1, max: 2 },
+      { name: "0,5–1 %", min: 0.5, max: 1 }, { name: "0,2–0,5 %", min: 0.2, max: 0.5 }, { name: "0,1–0,2 %", min: 0.1, max: 0.2 },
+      { name: "0,05–0,1 %", min: 0.05, max: 0.1 }, { name: "0,02–0,05 %", min: 0.02, max: 0.05 },
+      { name: "0,01–0,02 %", min: 0.01, max: 0.02 }, { name: "< 0,01 %", max: 0.01 }
+    ];
+    const hist = bins(histDefs, "count");
+    chart("chart-hist", {
+      grid: { left: 12, right: 20, top: 20, bottom: 60, containLabel: true },
+      tooltip: { trigger: "axis", formatter: (p) => `${p[0].name}<br/><b>${p[0].value}</b> empresas` },
+      xAxis: { type: "category", data: hist.map((b) => b.name), axisLabel: { rotate: 40 } },
+      yAxis: { type: "value", name: "Empresas" },
+      series: [{ type: "bar", data: hist.map((b) => b.value), itemStyle: { color: "#7b61ff", borderRadius: [3, 3, 0, 0] }, label: { show: true, position: "top" } }]
+    });
+
+    // 5. Donut por tramos
+    const tramos = [
+      { name: "≥ 1 %", min: 1 }, { name: "0,5–1 %", min: 0.5, max: 1 }, { name: "0,1–0,5 %", min: 0.1, max: 0.5 },
+      { name: "0,05–0,1 %", min: 0.05, max: 0.1 }, { name: "< 0,05 %", max: 0.05 }
+    ];
+    const donut = bins(tramos, "weight");
+    chart("chart-donut", {
+      tooltip: { formatter: (p) => {
+        const b = donut.find((x) => x.name === p.name);
+        return `${p.name}<br/><b>${fmt(p.value, 2)} %</b> del índice<br/>${b.count.toLocaleString("es-ES")} empresas`;
+      } },
+      legend: { bottom: 0 },
+      series: [{ type: "pie", radius: ["45%", "72%"], center: ["50%", "48%"], data: donut.map((b) => ({ name: b.name, value: Number(b.value.toFixed(4)) })), label: { formatter: "{b}: {d}%" } }]
+    });
+
+    // 6. Scatter rango vs peso
+    chart("chart-scatter", {
+      grid: { left: 12, right: 20, top: 20, bottom: 45, containLabel: true },
+      tooltip: { formatter: (p) => `#${p.data[0]} · ${esc(p.data[2])}<br/>Peso: <b>${fmt(p.data[1], 2)} %</b>` },
+      xAxis: { type: "log", logBase: 10, min: 1, max: rows.length, name: "Rango (log)", nameLocation: "middle", nameGap: 28 },
+      yAxis: { type: "log", logBase: 10, min: 0.005, max: Math.max.apply(null, rows.map((r) => r.peso)) * 1.2, name: "Peso % (log)", nameLocation: "middle", nameGap: 38 },
+      series: [{ type: "scatter", symbolSize: 5, itemStyle: { color: "#00a4a6", opacity: 0.55 }, data: rows.map((r) => [r.rango, r.peso, r.empresa, r.ticker]) }]
+    });
+
+    fillCategorySelect();
+    state.page = 1;
+    renderTable();
+  }
+
+  function fillCategorySelect() {
+    const sel = $("category");
+    const current = sel.value;
+    const cats = Array.from(new Set(state.rows.map((r) => r.categoria))).sort((a, b) => a.localeCompare(b, "es"));
+    sel.innerHTML = '<option value="">Todas las categorías</option>' + cats.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+    sel.value = cats.includes(current) ? current : "";
+    state.category = sel.value;
+  }
+
+  function renderTable() {
+    const q = state.search.trim().toLowerCase();
+    let arr = state.rows.filter((r) => {
+      const okCat = !state.category || r.categoria === state.category;
+      const okQ = !q || (r.empresa + " " + r.ticker + " " + r.categoria).toLowerCase().includes(q);
+      return okCat && okQ;
+    });
+    const key = state.sortKey;
+    arr.sort((a, b) => {
+      const va = a[key], vb = b[key];
+      const c = typeof va === "string" ? va.localeCompare(vb, "es") : va - vb;
+      return c * state.sortDir;
+    });
+    const pages = Math.max(1, Math.ceil(arr.length / state.pageSize));
+    if (state.page > pages) state.page = pages;
+    const slice = arr.slice((state.page - 1) * state.pageSize, state.page * state.pageSize);
+    $("tbody").innerHTML = slice.map((r) => `<tr>
+      <td class="num">${r.rango}</td><td>${esc(r.empresa)}</td><td>${esc(r.ticker)}</td>
+      <td>${esc(r.categoria)}</td><td class="num">${fmt(r.peso, 2)}</td><td class="num">${fmt(r.acumulado, 2)}</td>
+    </tr>`).join("") || '<tr><td colspan="6">Sin resultados</td></tr>';
+    $("page-info").textContent = `Página ${state.page} de ${pages} · ${arr.length.toLocaleString("es-ES")} resultados`;
+    $("prev").disabled = state.page <= 1;
+    $("next").disabled = state.page >= pages;
+    document.querySelectorAll("th[data-key]").forEach((th) => {
+      th.textContent = th.textContent.replace(/ [▲▼]$/, "") + (th.dataset.key === key ? (state.sortDir > 0 ? " ▲" : " ▼") : "");
+    });
+  }
+
+  function loadText(text, filename) {
+    const matrix = parseCSV(text);
+    state.rows = buildRows(matrix);
+    state.fecha = state.rows[0].fecha || (filename || "").replace(/\.csv$/i, "");
+    $("empty").hidden = true;
+    $("content").hidden = false;
+    $("error").hidden = true;
+    drawAll();
+  }
+
+  $("file").addEventListener("change", async (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      loadText(await file.text(), file.name);
+    } catch (err) {
+      $("error").textContent = "No se pudo leer el CSV: " + (err && err.message ? err.message : err);
+      $("error").hidden = false;
+    }
+  });
+
+  $("search").addEventListener("input", (e) => { state.search = e.target.value; state.page = 1; renderTable(); });
+  $("category").addEventListener("change", (e) => { state.category = e.target.value; state.page = 1; renderTable(); });
+  $("prev").addEventListener("click", () => { if (state.page > 1) { state.page--; renderTable(); } });
+  $("next").addEventListener("click", () => { state.page++; renderTable(); });
+  document.querySelectorAll("th[data-key]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const key = th.dataset.key;
+      if (state.sortKey === key) state.sortDir *= -1;
+      else { state.sortKey = key; state.sortDir = key === "empresa" || key === "ticker" || key === "categoria" ? 1 : -1; }
+      state.page = 1;
+      renderTable();
+    });
+  });
+  window.addEventListener("resize", () => Object.values(state.charts).forEach((c) => c.resize()));
+})();
+</script>
+</body>
+</html>
